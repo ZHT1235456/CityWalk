@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CityWalk · 街区光影预览</title>
+<style>
+*{box-sizing:border-box}html,body,main,#stage{width:100%;height:100%;margin:0;overflow:hidden}body{font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;background:#767b84;color:#202826}#stage{position:absolute;inset:0}canvas{display:block;touch-action:none;width:100%;height:100%}
+button{color:inherit;font:inherit;font-weight:550;cursor:pointer;border:0;background:transparent;border-radius:9px;white-space:nowrap}
+button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #d38945;outline-offset:3px}button:disabled{cursor:wait}
+.bar,.info{border:1px solid #ffffff9c;background:#f4f3e9ec;box-shadow:0 3px 16px #1e252637;backdrop-filter:blur(14px)}
+.bar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:15px;padding:5px;display:flex;align-items:center;gap:4px;max-width:calc(100% - 12px)}
+.bar button{height:35px;padding:0 12px}.bar button:hover,.info:hover{background:#e2e1d6}.bar button[aria-pressed=true]{background:#33453f;color:#fffaf0}
+.group{display:flex;align-items:center;gap:1px}.divide{height:19px;width:1px;background:#31413e30}.bar .icon,.icon{display:grid;place-items:center;padding:0;width:35px}
+.info{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top));border-radius:50%;width:33px;height:33px}svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,#384b50,#666d75 70%,#978779);color:#fff6e7}#load[hidden],.bar[hidden],.info[hidden]{display:none}
+.track{width:112px;height:2px;margin:16px auto;background:#ffffff35;overflow:hidden}.track:after{content:"";display:block;width:34%;height:100%;background:#ffce8c;animation:walk 1.2s infinite alternate ease-in-out}@keyframes walk{to{transform:translateX(195%)}}@media(prefers-reduced-motion:reduce){.track:after{animation:none}}
+#retry{color:#242d2b;background:#f2eee2;padding:8px 16px;justify-self:center}
+dialog{background:#f6f4eb;color:#27332e;border:1px solid #b6baae;border-radius:16px;padding:24px;max-width:min(440px,90vw);max-height:78vh;overflow:auto;box-shadow:0 6px 36px #19252240}dialog::backdrop{background:#27353254}dialog h2{font-size:19px;margin:0 0 10px}dialog h3{font-size:14px}dialog p,details{margin:9px 0}summary{cursor:pointer}pre{white-space:pre-wrap;font:11px/1.45 Consolas,monospace}dialog button{float:right;background:#374a40;color:white;padding:6px 17px;margin-top:12px}
+@media(max-width:490px){.bar{bottom:10px;gap:2px}.bar button{height:34px;padding:0 7px;font-size:12px}.bar .icon{width:28px}.info{right:9px;top:9px}}
+</style></head><body><main>
+<div id="stage" aria-label="沿街商铺三维场景"></div>
+<div id="load" role="status"><span id="progress">正在载入街区</span><span class="track"></span><button id="retry" hidden>重新打开</button></div>
+<button class="icon info" id="info" hidden aria-label="操作与资源说明" title="操作与资源说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v5m0-9v.15"/><circle cx="12" cy="12" r="8"/></svg></button>
+<nav class="bar" hidden aria-label="街景控制">
+<button class="icon" id="play" aria-label="暂停行走" title="暂停行走"></button><span class="divide"></span>
+<div class="group" role="group" aria-label="视角"><button data-view="block" aria-pressed="true">街区</button><button data-view="follow" aria-pressed="false">跟随</button><button data-view="eye" aria-pressed="false">第一人称</button></div><span class="divide"></span>
+<div class="group" role="group" aria-label="光照"><button data-sky="day" aria-pressed="false">日光</button><button data-sky="dusk" aria-pressed="true">暮色</button></div><span class="divide"></span>
+<button class="icon" id="home" title="复位镜头" aria-label="复位镜头"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.8 9a8 8 0 1 1 .4 7"/></svg></button></nav>
+<dialog id="help"><h2>街区光影预览</h2><p>拖动查看街区，滚轮或双指缩放。切换日光和暮色可对照相同机位。空格键暂停或继续行走。</p><p>这段独立预览使用 CityWalk 的商铺、行人、机器人和步态。路线与楼上住宅为观察光影而布置。</p>
+<details><summary>模型与许可</summary><p>街区店面尺寸取自项目的 OpenStreetMap 衍生数据。© OpenStreetMap 贡献者，ODbL 1.0。地表采用 Poly Haven 的 Pavement 02 和 Aerial Asphalt 01。行人头部源自 MakeHuman，以上美术素材使用 CC0 1.0。步态参考 CMU Graphics Lab 动捕数据库，获 NSF EIA-0196217 支持。</p><!-- LICENSES --></details><form method="dialog"><button>关闭</button></form></dialog>
+</main><script type="application/json" id="data"><!-- DATA --></script><script type="application/json" id="assets"><!-- ASSETS --></script><script>/* BUNDLE */</script></body></html>

@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=1.9cm, top=2.0cm, bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!65!black, citecolor=blue!60!black]{hyperref}
+
+% 配色定义
+\definecolor{PrimaryBlue}{HTML}{1D4ED8}
+\definecolor{SoftBlue}{HTML}{EFF6FF}
+\definecolor{PrimaryTeal}{HTML}{0F766E}
+\definecolor{SoftTeal}{HTML}{F0FDFA}
+\definecolor{PrimaryAmber}{HTML}{B45309}
+\definecolor{SoftAmber}{HTML}{FFFBEB}
+\definecolor{PrimaryPurple}{HTML}{6D28D9}
+\definecolor{SoftPurple}{HTML}{F5F3FF}
+\definecolor{PrimarySlate}{HTML}{334155}
+\definecolor{SoftSlate}{HTML}{F8FAFC}
+\definecolor{AccentCoral}{HTML}{C2410C}
+\definecolor{SoftCoral}{HTML}{FFF7ED}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{PrimarySlate} CityWalk 0.4.1 系统开发日志}
+\fancyhead[R]{\small\color{PrimarySlate} 人形机器人自主导航与数字孪生可视化系统}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 列表紧凑设置
+\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+\title{\textbf{\Large 人形机器人自主导航与数字孪生可视化系统开发日志}}
+\author{朱华天 \quad GPT-6.2 Astra}
+\date{2026年12月11日 \\[4pt]
+\small\url{https://github.com/ZHT1235456/CityWalk}}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\begin{tcolorbox}[colback=SoftBlue, colframe=PrimaryBlue!65!black, boxrule=0.6pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt]
+\textbf{系统概述}：\textbf{CityWalk}（当前版本 \texttt{0.4.1}）是一款面向 Windows 10/11 x64 的单文件离线桌面模拟器（\texttt{CityWalk.exe}，23.57\,MB）。系统以众擎 \textbf{PM01-EDU} 全身三维模型（25 个原厂部件、24 个驱动关节）为核心载体，在基于真实地理数据构建的约 2,000\,m 城市步行闭环中，实现自主行走、多传感器感知、行人轨迹预测、动态避障、楼梯自适应步态、临时任务执行（取快递、买菜、前/侧/后空翻）以及受撞抗扰与倒地起身的全流程数字孪生仿真。
+\end{tcolorbox}
+
+\section{项目目标与系统定位}
+
+本项目旨在构建一个集\textbf{算法推理、环境交互、运动规划与实时状态可视化}于一体的具身智能数字孪生桌面系统，而非单纯的三维模型展示界面。依据项目总提示词的设计蓝图，系统围绕以下核心能力展开建设：
+
+\begin{itemize}
+  \item \textbf{长程自主城市漫游}：PM01-EDU 机器人在约 2,000\,m 的连续城市闭环中循环行走，跨越社区街口、便民摊点、沿街商铺（97.33\,m 连续首层商业界面与八间底商）、公园绿地及五级台阶平台，跨圈时连续保持里程、计时、步态相位与相机状态。
+  \item \textbf{多模态感知与实时避碰}：同步运行前向 $49 \times 9$ 导航深度采样（视场 $96^\circ \times 32^\circ$、量程 9\,m）、双高度 96 方位环视激光及 $384 \times 216$ 高分辨率头部彩色表面测距，实时识别道路、建筑、台阶、坡道、行人、犬只与牵引绳，预测行人短时运动并自主完成减速、等待或绕行。
+  \item \textbf{全身运动控制与应急恢复}：结合运动学步态与基于物理引擎训练的全身动力学策略，支持在街区空地预演并执行前空翻、侧空翻与后空翻，并在遭遇外部碰撞冲击时自动触发平衡保持或倒地起身恢复，重新稳健接回步行状态。
+  \item \textbf{异步任务与双视角遥测}：行进途中可随时派发“去取快递”或“去买菜”临时任务，机器人靠边站定并从伸出的托盘取货后返回原路线；主视窗提供暮色/日光切换及跟随、自由环绕、俯视三种机位，右侧小窗同步呈现固定于头部关节 \texttt{LINK\_HEAD\_YAW} 的第一人称实景与彩色深度图。
+  \item \textbf{零配置单文件本地交付}：前端、步态、感知与规划全部运行于接收者本机（Web Worker + Pyodide WebAssembly），通过系统 WebView2 与随包微软 Evergreen 引导器实现开箱即用，首次缓存后可完全断网运行。
+\end{itemize}
+
+\section{系统架构与技术栈}
+
+系统严格遵循\textbf{前后端分离与算法逻辑解耦}原则：Three.js 仅负责三维渲染与交互呈现，Python 仿真核心在独立 Web Worker 中执行感知、规划与状态决策，Tauri 2 / Rust 负责桌面容器与生命周期管理。
+
+\begin{itemize}
+  \item \textbf{桌面容器层（Tauri 2 + Rust）}：管理原生窗口、IPC 通信、系统 WebView2 检测与引导准备，并封装 Pyodide 0.28.3 运行时清单（WASM 与标准库合计 11,062,833 字节，经 SHA-256 逐一校验后缓存）。
+  \item \textbf{三维渲染与前端交互层（Three.js + WebGL 2 + React + TypeScript）}：采用对数深度缓冲统一主镜头与头部小窗渲染精度；利用 \texttt{InstancedMesh}、多级纹理各向异性过滤与基于局部 ENU 坐标系的场景构建，呈现包含 1,219 段无重叠立面、789 组阳台栏杆、189 名动态行人（五套 MakeHuman 面部网格与贴图，近景 10,878--15,346 三角面、远景 2,174--3,069 三角面）的深圳市福田区莲花山公园南门—市民中心片区街景。
+  \item \textbf{本地仿真与推理核心（Python / Pyodide + MuJoCo Wasm）}：以 0.3 仿真秒为周期刷新感知与候选轨迹评估，0.1 仿真秒步进运动学状态，并在临时空翻与受撞恢复阶段无缝切换至 0.004\,s 积分步长的 MuJoCo WebAssembly 动力学控制器。
+\end{itemize}
+
+\section{核心论文脉络与技术原理}
+
+本系统的算法架构吸收了具身智能与机器人自主导航领域的五项核心研究路线，并在本机可验证的工程约束下完成了对应的模型训练、接口适配与离线部署。各研究路线的核心机理与系统映射如表~\ref{tab:papers} 所示。
+
+\begin{table}[htbp]
+\centering
+\caption{项目核心参考论文、技术机理与系统落地映射}
+\label{tab:papers}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.8cm}X@{}}
+\toprule
+\textbf{研究方向与代表论文} & \textbf{核心技术原理} & \textbf{CityWalk 系统落地与工程实现} \\
+\midrule
+\textbf{全身运动控制} \newline SuperMimic \cite{supermimic} \newline DynaMimic \cite{dynamimic} \newline HoloMotion-2 \cite{holomotion2} &
+可微世界模型、接触力矩预测（Contact Wrench Prediction）、残差广义力、拉格朗日前向动力学、稀疏运动先验与混合专家（MoE）。 &
+采用 CMU 07\_01（120\,Hz）人体动捕与接触逆运动学驱动日常步行；在 MuJoCo 3.11.0（40.92\,kg，24 关节）中通过交叉熵法（CEM）与跨姿态迁移训练空翻及八方向抗撞起身策略，打包为 Wasm 本地运行。 \\
+\addlinespace[4pt]
+\textbf{地形感知与落脚预测} \newline Watch Your Step \cite{watchyourstep} &
+落脚点预测模型（Foothold Prediction Model），优先预测未来两步落脚点并对局部高程图进行重点感知。 &
+融合前向 $49\times 9$ 深度相机与双高度 96 方位环视激光（仅计算首命中物体），针对店前五级台阶（每级高 14.5\,cm、深 40\,cm）实现逐级选点与平台连续迈步。 \\
+\addlinespace[4pt]
+\textbf{障碍穿越与绕行提议} \newline PASSAGE \cite{passage} \newline Flow Matching \cite{flowmatching} &
+条件流匹配（CFM）、感知全身跟踪器、多层高程图与场景对齐运动规划（Scene-aligned Planning）。 &
+基于 32,000 个合成布局训练深度占用分类网络与 CFM 绕行提议网络（5 步 ODE 积分输出双横向偏移），结合车身包络（半径 0.64\,m、高 1.60\,m 及 0.09\,m 余量）与鞋尖摆动核验择优。 \\
+\addlinespace[4pt]
+\textbf{动态语义建图} \newline SuperMap \cite{supermap} &
+几何 SLAM、开放词汇感知、3D 实例关联、时序场景图与持久空间记忆（4D Scene Graph）。 &
+统一登记静态建筑、橱窗、快递柜、菜摊与动态行人、犬只、牵引绳的空间位置、朝向与语义类别，驱动图层开关与第一人称语义/深度关联显示。 \\
+\addlinespace[4pt]
+\textbf{人群自主避障} \newline Social-WM \cite{socialwm} &
+动作条件隐式世界模型、可实现逆动力学、候选动作生成、未来状态预测与安全感知规划。 &
+对周围行人进行短时速度与轨迹外推，联合深度风险、净空与路径偏离生成减速、等待、绕行候选动作，并叠加独立几何安全检查。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{深度占用预测与条件流匹配（CFM）绕行机制}
+
+在局部导航规划中，系统将视觉深度感知与生成式轨迹提议解耦为两个轻量级神经网络，以便在浏览器端 CPU（Web Worker）中实现高帧率实时推理：
+\begin{enumerate}
+  \item \textbf{深度占用分类网络}：以头部前向深度图窗口作为输入，预测沿候选方向前进的占用概率，训练阶段采用几何教师生成的软标签。在 6,000 个独立随机种子合成测试布局上，当判定阈值取 $0.45$ 时，召回率达到 $81.17\%$，精确率达到 $87.06\%$。
+  \item \textbf{条件流匹配（Conditional Flow Matching）绕行提议}：以深度图特征为条件，从高斯噪声起点出发，沿学习到的速度场执行 5 次数值积分，直接生成两个连续横向绕行偏移量，并与固定候选轨迹共同送入连续几何体碰撞核验器。在直行受阻且存在可行解的 1,621 个独立测试布局中，有 1,367 例（$84.33\%$）的至少一条学习提议精准落入可通行档位。
+\end{enumerate}
+
+\subsection{动力学动作训练与安全约束体系}
+
+针对前空翻、侧空翻、后空翻及抗碰撞恢复任务，训练系统在保持与三维视觉模型完全一致的 24 关节惯量与力矩上限前提下，构建了严格的物理通过准则：
+\begin{itemize}
+  \item \textbf{持续站稳准则}：骨盆高度 $> 0.64\text{\,m}$，躯干倾角 $< 23^\circ$，双脚接触地面且其余部位离地，机身线速度 $< 0.42\text{\,m/s}$、角速度 $< 1.15\text{\,rad/s}$，上述条件须连续保持至少 $0.40\text{\,s}$。
+  \item \textbf{空翻与预演准则}：要求单段腾空 $\ge 0.16\text{\,s}$，在指定旋转平面内转过 $252^\circ$ 且总转角接近 $360^\circ$（误差 $< 34^\circ$），脚先着地且在首次触地后 $0.25\text{\,s}$ 内进入稳定窗口。街区每次派发空翻前，本机均实时积分预演并核验周边行人、台阶与立柱净空。
+  \item \textbf{多向抗撞与倒地起身}：训练覆盖八个水平方向、$9\text{--}72\text{\,N}\cdot\text{s}$ 四档冲量、单/双次冲击以及仰卧、俯卧、左右侧卧倒姿。受撞后控制器直接读取当前机身位姿与速度接手，允许先通过滚动调整姿态再发力起身，站稳后无缝切回步态循环。
+\end{itemize}
+
+\section{系统全链路彩色工作流程图}
+
+图~\ref{fig:flowchart} 展示了 CityWalk 从底层环境与模型构建、感知建图、AI 规划决策到双模运动控制与数字孪生可视化的完整闭环数据流与控制流。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.65cm,
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={
+    rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!10,
+    line width=0.8pt, align=center, minimum height=0.85cm, inner sep=5pt
+  },
+  decision/.style={
+    diamond, aspect=2.1, draw=#1!75!black, fill=#1!12,
+    line width=0.8pt, align=center, inner sep=2pt
+  },
+  group/.style={
+    rectangle, rounded corners=6pt, draw=#1!50!black, dashed, fill=#1!4,
+    line width=0.7pt, inner sep=8pt
+  },
+  arr/.style={->, line width=0.85pt, draw=PrimarySlate!85!black},
+  darr/.style={->, dashed, line width=0.8pt, draw=PrimaryPurple!80!black}
+]
+
+% 顶层：场景与多模态感知
+\node[box=PrimaryTeal, text width=3.1cm] (env) {\textbf{三维城市数字孪生场景}\\ \scriptsize 局部ENU街区 · 9,771静态碰撞体\\ \scriptsize 189动态行人/犬只/牵引绳};
+\node[box=PrimaryTeal, right=0.7cm of env, text width=3.3cm] (sensor) {\textbf{多模态虚拟传感器}\\ \scriptsize $49\times 9$前向深度 · 双高度96方位激光\\ \scriptsize $384\times 216$头部彩色表面测距};
+\node[box=PrimaryTeal, right=0.7cm of sensor, text width=3.1cm] (map) {\textbf{动态4D语义场景图}\\ \scriptsize \textit{SuperMap} 实例关联与状态记忆\\ \scriptsize 行人短时速度预测与轨迹外推};
+
+% 中层：AI决策与安全核验
+\node[box=PrimaryBlue, below=0.85cm of env, text width=3.1cm] (occ) {\textbf{深度占用分类网络}\\ \scriptsize 深度窗口 $\rightarrow$ 前进占用概率\\ \scriptsize 召回率 81.17\% / 精确率 87.06\%};
+\node[box=PrimaryBlue, below=0.85cm of sensor, text width=3.3cm] (cfm) {\textbf{CFM条件流匹配绕行}\\ \scriptsize \textit{PASSAGE} 5步积分生成偏移\\ \scriptsize 候选路径与高程落脚点融合};
+\node[box=PrimaryBlue, below=0.85cm of map, text width=3.1cm] (safety) {\textbf{独立几何安全核验}\\ \scriptsize \textit{Social-WM} 风险评分 + 包络检查\\ \scriptsize 机身/摆动鞋底/鞋尖净空校验};
+
+% 决策菱形
+\node[decision=AccentCoral, below=0.85cm of cfm, text width=3.1cm] (mode) {\textbf{状态与任务仲裁}\\ \scriptsize 常规巡航 / 临时任务 / 受撞失稳?};
+
+% 下层：双模控制执行
+\node[box=PrimaryAmber, below left=0.75cm and 0.65cm of mode, text width=4.0cm] (ik) {\textbf{日常步态与任务控制器}\\ \scriptsize CMU 07\_01 动捕 + 24关节接触IK\\ \scriptsize 变道横向加速度限制 · 台阶逐级落脚\\ \scriptsize 取快递/买菜托盘交接（精度 $\le 2.0\text{\,cm}$）};
+\node[box=PrimaryPurple, below right=0.75cm and 0.65cm of mode, text width=4.0cm] (mujoco) {\textbf{MuJoCo Wasm 动力学控制器}\\ \scriptsize \textit{SuperMimic/DynaMimic} 0.004\,s 积分\\ \scriptsize 前/侧/后空翻（0.25\,s 落地预演）\\ \scriptsize 八向抗撞平衡与倒地快速起身};
+
+% 最底层：渲染与桌面交互
+\node[box=PrimarySlate, below=2.35cm of mode, text width=11.4cm] (ui) {\textbf{Tauri 2 + Three.js WebGL 2 数字孪生工作台}\\ \scriptsize 主视窗（跟随/自由/俯视 · 日光/暮色） $\parallel$ 头部第一人称彩色实景与交互式深度图 $\parallel$ 路线总览、0.5$\times$慢放与本地回放};
+
+% 分组背景框
+\begin{scope}[on background layer]
+  \node[group=PrimaryTeal, fit=(env)(sensor)(map), label={[anchor=north west, text=PrimaryTeal!85!black, font=\scriptsize\bfseries]north west:感知与场景理解层 (0.3\,s 刷新)}] {};
+  \node[group=PrimaryBlue, fit=(occ)(cfm)(safety), label={[anchor=north west, text=PrimaryBlue!85!black, font=\scriptsize\bfseries]north west:AI 规划与安全校验层 (Web Worker / Pyodide)}] {};
+\end{scope}
+
+% 连线
+\draw[arr] (env) -- (sensor);
+\draw[arr] (sensor) -- (map);
+\draw[arr] (sensor) -- (occ);
+\draw[arr] (sensor) -- (cfm);
+\draw[arr] (map) -- (safety);
+\draw[arr] (occ) -- (cfm);
+\draw[arr] (cfm) -- (safety);
+\draw[arr] (safety.south) |- (mode.east);
+\draw[arr] (cfm.south) -- (mode.north);
+\draw[arr] (mode.west) -| node[pos=0.25, above, font=\scriptsize, color=PrimaryAmber!85!black]{巡航 / 取货} (ik.north);
+\draw[arr] (mode.east) -| node[pos=0.25, above, font=\scriptsize, color=PrimaryPurple!85!black]{空翻 / 失稳} (mujoco.north);
+\draw[arr] (ik.south) -- (ik.south |- ui.north);
+\draw[arr] (mujoco.south) -- (mujoco.south |- ui.north);
+\draw[darr] (ui.west) -- ++(-0.55,0) |- node[pos=0.25, left, align=center, font=\scriptsize, color=PrimaryPurple!80!black]{闭环\\反馈} (env.west);
+
+\end{tikzpicture}
+\caption{CityWalk 人形机器人自主导航、动力学控制与数字孪生可视化闭环流程图}
+\label{fig:flowchart}
+\end{figure}
+
+\section{系统量化验收与实测表现}
+
+版本 \texttt{0.4.1} 在离线单文件分发、长程步态净空、感知模型泛化及动力学动作恢复四个维度均通过了独立复测，核心实测指标汇总于表~\ref{tab:metrics}。
+
+\begin{table}[htbp]
+\centering
+\caption{CityWalk 0.4.1 核心工程与算法量化验收指标}
+\label{tab:metrics}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{5.0cm}X@{}}
+\toprule
+\textbf{测试维度} & \textbf{测试条件与样本规模} & \textbf{实测结果} \\
+\midrule
+\textbf{单文件离线启动} & Windows 11 x64（$1600\times 900$），空缓存联网 vs. 就绪断网 & EXE 体积 23.57\,MB；断网启动 6.2\,s 迈出首米，头部实景 46\,FPS、表面测距 38\,FPS。 \\
+\textbf{两圈长程连续行走} & 中心线 2,000.46\,m，9,771 静态碰撞体 + 189 动态行人 & 实走 4,059.61\,m（4,150.8\,s），机身最小净空 0.115\,m，鞋底最小净空 0.399\,m。 \\
+\textbf{临时取货与任务交接} & 5 个快递柜 + 5 个菜摊 + 跨圈续单（共 11 趟） & 11/11 全程按序交接；手部抓取点距托盘交接点误差：快递 2.0\,cm、菜袋 1.9\,cm。 \\
+\textbf{空翻留出测试} & 前/侧/后空翻各 96 组固定起跳条件（种子 961000--961095） & 完整落地站稳：前翻 96/96、侧翻 87/96、后翻 92/96；0.25\,s 严苛达标：前 95、侧 2、后 70；街区 24/24 预演通过。 \\
+\textbf{受撞与倒地起身} & 96 次八向混合碰撞（9--72\,N$\cdot$s）+ 48 组相同倒姿对比 & 最终站稳率 96/96（100\%）；33 次保持站立，63 次倒地均站起，中位起身用时从 6.432\,s 缩短至 2.288\,s。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{supermimic} SuperMimic: Learning Robot Dynamics via Differentiable World Models and Short-Horizon Imagination, \url{https://arxiv.org/abs/2610.28480}, 2026.
+\bibitem{dynamimic} DynaMimic: Contact Wrench Prediction and Lagrangian Forward Dynamics for Whole-Body Tracking, \url{https://arxiv.org/abs/2611.32944}, 2026.
+\bibitem{holomotion2} HoloMotion-2: Whole-Body Motion Foundation Model with Sparse Prior and Flow Matching, \url{https://arxiv.org/abs/2611.41643}, 2026.
+\bibitem{watchyourstep} Watch Your Step: Foothold Prediction for Focused Terrain Perception, \url{https://arxiv.org/abs/2610.29612}, 2026.
+\bibitem{passage} PASSAGE: Perceptive Whole-Body Traversal via Conditional Flow Matching, \url{https://arxiv.org/abs/2609.18732}, 2026.
+\bibitem{supermap} SuperMap: Dynamic 4D Semantic Scene Graph with Persistent Spatial Memory, \url{https://superodometry.com/supermap}, 2026.
+\bibitem{socialwm} Social-WM: Action-Conditioned Latent World Model for Safety-Aware Crowd Navigation, \url{https://arxiv.org/abs/2609.40177}, 2026.
+\bibitem{flowmatching} Y. Lipman et al., Flow Matching for Generative Modeling, \url{https://arxiv.org/abs/2210.02747}, 2022.
+\end{thebibliography}
+
+\end{document}

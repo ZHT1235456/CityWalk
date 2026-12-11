@@ -1,0 +1,167 @@
+{
+  "CITY_WALK": {
+    "preset": "city_walk",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "robot",
+      "navigation"
+    ],
+    "collapsedPanels": [
+      "semantics",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "robot",
+      "navigation"
+    ],
+    "density": "normal",
+    "layers": [
+      "global",
+      "people"
+    ],
+    "alertPosition": "panel"
+  },
+  "CROWD_AVOIDANCE": {
+    "preset": "crowd_prediction",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "safety",
+      "crowd",
+      "navigation"
+    ],
+    "collapsedPanels": [
+      "robot",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "safety",
+      "crowd",
+      "navigation"
+    ],
+    "density": "compact",
+    "layers": [
+      "people",
+      "local",
+      "semantic"
+    ],
+    "alertPosition": "scene"
+  },
+  "STAIR_CLIMB": {
+    "preset": "terrain_navigation",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "footholds",
+      "terrain",
+      "robot"
+    ],
+    "collapsedPanels": [
+      "navigation",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "footholds",
+      "terrain",
+      "robot"
+    ],
+    "density": "compact",
+    "layers": [
+      "footholds",
+      "local"
+    ],
+    "alertPosition": "panel"
+  },
+  "OBSTACLE_TRAVERSAL": {
+    "preset": "obstacle_motion",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "traversal",
+      "safety",
+      "robot"
+    ],
+    "collapsedPanels": [
+      "terrain",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "traversal",
+      "safety",
+      "robot"
+    ],
+    "density": "compact",
+    "layers": [
+      "obstacles",
+      "local"
+    ],
+    "alertPosition": "panel"
+  },
+  "PAUSED": {
+    "preset": "trajectory_replay",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "replay",
+      "robot"
+    ],
+    "collapsedPanels": [
+      "navigation",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "replay",
+      "robot"
+    ],
+    "density": "normal",
+    "layers": [
+      "global"
+    ],
+    "alertPosition": "panel"
+  },
+  "OFFLINE": {
+    "preset": "offline_simulation",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "connection",
+      "navigation"
+    ],
+    "collapsedPanels": [
+      "robot",
+      "diagnostics"
+    ],
+    "priority": [
+      "three_scene",
+      "connection",
+      "navigation"
+    ],
+    "density": "normal",
+    "layers": [
+      "global"
+    ],
+    "alertPosition": "panel"
+  },
+  "ERROR": {
+    "preset": "system_alert",
+    "focus": "three_scene",
+    "visiblePanels": [
+      "safety",
+      "diagnostics"
+    ],
+    "collapsedPanels": [
+      "robot"
+    ],
+    "priority": [
+      "three_scene",
+      "safety",
+      "diagnostics"
+    ],
+    "density": "normal",
+    "layers": [
+      "local",
+      "obstacles"
+    ],
+    "alertPosition": "scene"
+  }
+}

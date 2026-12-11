@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="CityWalk motor training">
+  <!-- Derived from the PM01-EDU URDF. BSD-3-Clause attribution in public/notices.html. -->
+  <compiler angle="radian" autolimits="true" eulerseq="XYZ" balanceinertia="true" />
+  <option timestep="0.004" gravity="0 0 -9.81" integrator="implicitfast" iterations="18" cone="pyramidal" />
+  <default>
+    <joint damping="0.32" armature="0.055" />
+    <geom friction="0.85 0.012 0.001" condim="3" solref="0.012 1" solimp="0.92 0.97 0.001" />
+  </default>
+  <asset>
+    <mesh name="LINK_ANKLE_PITCH_L-hull" vertex="-0.01657992 0.003377616 0.001011431 -0.01652032 0.002999961 0.001391589 -0.01443678 0.002999961 0.006893455 -0.01433801 -0.003499984 0.006802976 -0.01433801 0.003499984 0.006802976 -0.01412212 0.002999961 0.007124185 -0.01239997 -0.000412895 -0.01998287 -0.01089996 0 -0.02299994 -0.005999982 -0.01529997 -0.01229995 -0.005999982 0.01529997 -0.01229995 -0.005919635 -0.01529997 -0.01584142 -0.005919635 0.01529997 -0.01584142 -0.005619227 -0.01529997 -0.01631069 -0.005619227 0.01529997 -0.01631069 -0.0051499 -0.01529997 -0.01661109 -0.0051499 0.01529997 -0.01661109 -0.003844618 -0.01701128 0.001103878 -0.003711223 0.0173 -2.22217e-05 -0.003567159 0.0173 0.001024246 -0.003499925 -0.01729995 -2.097e-05 -0.003134131 0.0173 0.001987755 -0.002955675 -0.01729995 0.001874566 -0.001683413 -0.01701128 0.003628492 -0.001561939 0.0173 0.003366649 -0.000506143 0.0173 -0.003676593 0.000477324 -0.01729995 0.003467261 0.000500002 0 -0.02299994 0.000506143 0.0173 0.003676652 0.000545512 -0.01701128 0.003962635 0.001915395 -0.01729995 -0.000860919 0.002932965 -0.01729995 0.001909852 0.003110051 0.0173 0.002025187 0.003499925 -0.01729995 2.09917e-05 0.003711223 0.0173 2.22434e-05 0.004699945 -0.01529997 -0.01669144 0.004699945 0.01529997 -0.01669144 0.0051499 -0.01529997 -0.01661109 0.0051499 0.01529997 -0.01661109 0.005619227 -0.01529997 -0.01631069 0.005619227 0.01529997 -0.01631069 0.01089996 0 -0.02299994 0.01590067 0.005999982 0.009459197 0.01616477 0.005999982 0.009423673 0.0161854 -0.00760293 0.008707046 0.01618635 0.007604539 0.008705377 0.01652795 -0.005999982 0.009237945 0.01668977 -0.007573008 0.008514285 0.01669049 0.007573544 0.008513092 0.01676672 0.005999982 0.008959174 0.02037978 0.007826924 0.001580536 0.02041876 -0.007766962 0.001521766 0.02044707 -0.007771432 0.001791536 0.02048557 0.007678389 0.001978099 0.02059066 0.00708729 0.00230503 0.02061659 -0.007353544 0.001705169 0.02065056 -0.007255494 0.001951098" />
+    <mesh name="LINK_ANKLE_ROLL_L-hull" vertex="-0.08413213 0.000172676 -0.02835363 -0.08029752 0.004027843 -0.01223492 -0.07994109 0.000283421 -0.0112946 -0.07934319 0.000411459 -0.03717833 -0.0792486 0.003334462 -0.01053398 -0.07920163 -0.03126382 -0.02953976 -0.07750171 -0.03272175 -0.0312581 -0.07522183 -0.032054 -0.01268118 -0.07508188 -0.03179836 -0.01171773 -0.07344919 0.03772366 -0.03201323 -0.07264935 0.000378446 -0.04550254 -0.07172375 0.000384041 -0.04613989 -0.07131016 0.03974676 -0.03399479 -0.07047247 0.03720784 -0.01280105 -0.06997895 0.03649669 -0.01098257 -0.06775295 -0.03524035 -0.0404753 -0.06147217 0.04788613 -0.03798639 -0.05729722 -0.04585689 -0.03852355 -0.05684733 -0.04613846 -0.0375877 -0.05506539 0.05096769 -0.03798693 -0.05494189 0.04974776 -0.01332223 -0.05467027 0.04935574 -0.01242917 -0.05456638 0.05105233 -0.0387454 -0.05446892 0.05088144 -0.03919041 -0.05384254 -0.04657757 -0.03951656 -0.05368942 -0.04571771 -0.01287329 -0.03192591 -0.04813802 -0.01383268 -0.0309028 0.0533784 -0.01412546 -0.02314686 0.05464863 -0.0385499 -0.01863354 0.05510139 -0.03444176 0.04013717 -0.01281297 0.05569243 0.04016572 0.01269841 0.05566215 0.04028689 -0.01282691 0.05566972 0.0403431 0.0126996 0.05561995 0.04058814 0.005158901 0.0580917 0.04072469 0.005161166 0.05812275 0.04087626 0.005161821 0.05810433 0.05275136 -0.02375167 -0.04631084 0.0714727 -0.05188798 -0.03779864 0.07153356 -0.05177915 -0.03830331 0.07159984 -0.0514962 -0.03873348 0.07523775 0.05364978 -0.03995746 0.1124554 0.04863661 -0.04008346 0.1140368 0.04839301 -0.02621144 0.1145113 -0.04944884 -0.03646403 0.1149457 -0.04308468 -0.04397445 0.1155278 -0.04925525 -0.03510016 0.1169722 0.04848581 -0.03749132 0.1187876 0.04818731 -0.03456503 0.1215698 0.04145294 -0.04208052 0.1219988 0.03673481 -0.04489868 0.1322653 -0.04286038 -0.02701234 0.1559548 0.01468729 -0.00906825 0.1577579 -0.02337801 -0.009421408 0.1587297 0.02076554 -0.02390873 0.1598981 -0.02864551 -0.02337074 0.1611273 -0.009628832 -0.008903145 0.1629674 -0.0267021 -0.02201676 0.1632046 0.01647311 -0.02155423 0.1642059 -0.02544724 -0.02100563 0.1675089 -0.006948649 -0.02064388 0.1678856 -0.009485304 -0.0202459 0.1680343 -0.00951898 -0.01922529 0.1680938 -0.009506404 -0.019755" />
+    <mesh name="LINK_ANKLE_PITCH_R-hull" vertex="-0.023 -0.004434287 -0.01492244 -0.023 -0.004347264 -0.01587748 -0.023 -0.004313945 -0.01397097 -0.023 -0.002929747 -0.01832944 -0.023 -0.002662599 -0.01388472 -0.023 -0.00031747 -0.01942354 -0.023 -0.00016267 -0.0105679 -0.023 0.00316596 -0.01810568 -0.023 0.004177391 -0.01648926 -0.023 0.004226922 -0.01365751 -0.023 0.004416704 -0.01459759 -0.0143423 0.002999961 0.006983935 -0.01425617 -0.003499984 0.006881296 -0.01425617 0.003499984 0.006881296 -0.01387315 0.002999961 0.007202684 -0.005619227 -0.01529997 -0.01631069 -0.005619227 0.01529997 -0.01631069 -0.0051499 -0.01529997 -0.01661109 -0.0051499 0.01529997 -0.01661109 -0.001813411 0.01991462 0.001612246 -0.001801252 -0.01981467 0.001625776 -0.001799225 0.02014994 5.14531e-05 -0.001798808 -0.02004998 6.49834e-05 -0.001385867 -0.02004998 0.000916674 -0.001133441 0.01872026 0.003860712 -0.001104414 -0.01862025 0.003869116 -0.000874958 0.02014994 0.00141257 -0.000114227 0.02014994 -0.001796305 -2.53942e-05 0.01872026 0.004023551 -1.13591e-05 0.02014994 0.001799941 2.15623e-06 -0.02004998 0.0018 4.82167e-06 -0.01862025 0.004023671 0.000123411 -0.02004998 -0.001795709 0.000499991 0 -0.02299994 0.001084625 0.01872026 0.003874719 0.001113653 -0.01862025 0.003866434 0.001792907 0.01991462 0.001634955 0.00179845 0.02014994 7.41625e-05 0.001798927 -0.02004998 6.06918e-05 0.001805186 -0.01981467 0.001621484 0.004699945 -0.01529997 -0.01669144 0.004699945 0.01529997 -0.01669144 0.0051499 -0.01529997 -0.01661109 0.0051499 0.01529997 -0.01661109 0.005619227 -0.01529997 -0.01631069 0.005619227 0.01529997 -0.01631069 0.01089996 0 -0.02299994 0.01577013 0.005999982 0.009450614 0.01615947 0.005999982 0.009425103 0.01650941 0.005999982 0.009252488 0.01668977 -0.007573008 0.008514285 0.01669049 0.007573544 0.008513092 0.01676672 0.005999982 0.008959174 0.01818585 -0.003086149 -0.01817321 0.01818585 0.003063559 -0.01819497 0.01872026 0.000266461 -0.01901477 0.01919257 0.000235065 -0.01854169 0.02014994 0.000119201 -0.01679599 0.02037978 0.007826924 0.001580536 0.02041876 -0.007766962 0.001521766 0.02044707 -0.007771432 0.001791536 0.02048557 0.007678389 0.001978099 0.02059066 0.00708729 0.002304971 0.02065056 -0.007255494 0.001951098" />
+    <mesh name="LINK_ANKLE_ROLL_R-hull" vertex="-0.08413213 -0.000172676 -0.02835357 -0.08031028 -0.00301826 -0.01223105 -0.07994109 -0.000283421 -0.01129454 -0.07934325 -0.000411653 -0.03717827 -0.0792365 -0.004243016 -0.01053833 -0.0788781 0.03158068 -0.02967059 -0.07750147 0.03272151 -0.03125792 -0.07522183 0.032054 -0.01268118 -0.07508039 0.03179615 -0.01171225 -0.07384431 -0.03732419 -0.03184086 -0.07264941 -0.000378446 -0.04550248 -0.07171159 -0.000384116 -0.0461446 -0.07131016 -0.03974676 -0.03399473 -0.07001733 -0.03767979 -0.01282507 -0.06997889 -0.03649681 -0.01098257 -0.06775301 0.03524035 -0.04047524 -0.06147223 -0.04788613 -0.03798639 -0.05730402 0.04589641 -0.03839963 -0.05684733 0.04613858 -0.03758746 -0.05567175 -0.05079954 -0.03793674 -0.05494189 -0.04974776 -0.01332223 -0.05467027 -0.04935574 -0.01242911 -0.05456638 -0.05105233 -0.0387454 -0.05446892 -0.05088144 -0.03919035 -0.05376303 0.04639238 -0.0397309 -0.05368942 0.04571771 -0.01287329 -0.03192746 0.04813617 -0.01382601 -0.03093475 -0.05341041 -0.01421719 -0.02314692 -0.05464863 -0.0385499 -0.01877945 -0.05509972 -0.03482276 0.04014009 0.01281356 0.05569231 0.04028898 0.01282685 0.05566918 0.0403347 -0.01200503 0.05635964 0.0405122 -0.01200598 0.05631774 0.04059118 -0.00515896 0.05809301 0.04072731 -0.005161225 0.05812281 0.04087817 -0.005161821 0.05810379 0.0714727 0.05188798 -0.03779876 0.07153356 0.05177915 -0.03830337 0.07159978 0.0514962 -0.03873348 0.07523745 -0.05365246 -0.03995513 0.1042228 0.03329527 -0.0463109 0.1124554 -0.04863661 -0.04008352 0.1145131 0.04944759 -0.03646606 0.1155174 0.04925853 -0.0351296 0.115751 0.04453957 -0.04235678 0.1169721 -0.04848581 -0.03749138 0.1171846 -0.04818832 -0.02941578 0.1187919 -0.04818612 -0.03454428 0.1207186 0.03767782 -0.04537904 0.1215698 -0.04145294 -0.04208058 0.1322653 0.04286038 -0.0270124 0.1559547 -0.01468759 -0.009068429 0.1577579 0.02337801 -0.009421527 0.1587297 -0.02076554 -0.02390885 0.1598981 0.02864551 -0.02337086 0.1611273 0.009625434 -0.008903264 0.1629674 0.0267021 -0.02201682 0.1632046 -0.01647311 -0.02155435 0.1642059 0.02544724 -0.02100574 0.1678856 0.009485304 -0.02024602 0.1680343 0.00951898 -0.01922535 0.1680938 0.009506404 -0.01975506" />
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="12 12 0.1" />
+    <body name="LINK_BASE">
+      <freejoint name="pelvis" />
+      <inertial pos="0.01525750 -0.00001621 -0.02333111" mass="4.08640035" fullinertia="0.02219920 0.01686616 0.01374508 -0.00000019 0.00033788 0.00000067" />
+      <geom name="LINK_BASE-0" type="sphere" pos="0.02 0 -0.042" euler="0 0 0" size="0.0725" />
+      <body name="LINK_HIP_PITCH_L" pos="0.01541 0.076141 -0.061208" euler="0 0 0">
+        <joint name="J00_HIP_PITCH_L" axis="0 0.96593 -0.25882" range="-3.141 2.443" />
+        <inertial pos="0.01010860 0.04524604 -0.01196488" mass="1.68628239" fullinertia="0.00230276 0.00202247 0.00220299 -0.00006587 0.00002062 0.00003966" />
+        <geom name="LINK_HIP_PITCH_L-0" type="cylinder" pos="0 0.049359 -0.013226" euler="0 1.57 0" size="0.048 0.05" />
+        <body name="LINK_HIP_ROLL_L" pos="0.048 0.049359 -0.013226" euler="0 0 0">
+          <joint name="J01_HIP_ROLL_L" axis="1 0 0" range="-0.436 2.094" />
+          <inertial pos="-0.01861361 0.00234772 -0.04601977" mass="0.63274283" fullinertia="0.00133858 0.00144745 0.00125215 0.00004643 -0.00032023 -0.00003062" />
+          <geom name="LINK_HIP_ROLL_L-0" type="cylinder" pos="-0.032 0 -0.07" euler="0 0 0" size="0.06 0.01" />
+          <body name="LINK_HIP_YAW_L" pos="-0.03139 -0.0015951 -0.086016" euler="0 0 0">
+            <joint name="J02_HIP_YAW_L" axis="0 0 1" range="-1.57 4.014" />
+            <inertial pos="-0.00361155 0.00117239 -0.09310066" mass="1.85800304" fullinertia="0.01753465 0.01746828 0.00379667 0.00008058 -0.00119237 0.00053257" />
+            <geom name="LINK_HIP_YAW_L-0" type="cylinder" pos="0 0 -0.08" euler="0 0 0" size="0.06 0.06" />
+            <geom name="LINK_HIP_YAW_L-1" type="cylinder" pos="-0.026 0.038 -0.236" euler="1.57 0 0" size="0.05 0.01" />
+            <geom name="LINK_HIP_YAW_L-2" type="cylinder" pos="-0.026 -0.038 -0.236" euler="1.57 0 0" size="0.05 0.01" />
+            <body name="LINK_KNEE_PITCH_L" pos="-0.02602 -2.8566E-05 -0.23655" euler="0 0 0">
+              <joint name="J03_KNEE_PITCH_L" axis="0 1 0" range="-0.3491 2.3911" />
+              <inertial pos="-0.00978702 0.00212191 -0.11930917" mass="4.29474062" fullinertia="0.05314257 0.05480624 0.00561043 -0.00007471 -0.00581909 -0.00057095" />
+              <geom name="LINK_KNEE_PITCH_L-0" type="cylinder" pos="0 0 0" euler="1.57 0 0" size="0.065 0.02" />
+              <geom name="LINK_KNEE_PITCH_L-1" type="box" pos="-0.02 0 -0.20" euler="0 0.2 0" size="0.04 0.03 0.08" />
+              <body name="LINK_ANKLE_PITCH_L" pos="-0.026756 0.00041994 -0.36305" euler="0 0 0">
+                <joint name="J04_ANKLE_PITCH_L" axis="0 1 0" range="-0.6807 0.7243" />
+                <inertial pos="0.00126412 0 -0.00661445" mass="0.11534469" fullinertia="0.00001327 0.00001511 0.00001272 0 -0.00000119 0" />
+                <geom name="LINK_ANKLE_PITCH_L-0" type="mesh" pos="0 0 0" euler="0 0 0" mesh="LINK_ANKLE_PITCH_L-hull" />
+                <body name="LINK_ANKLE_ROLL_L" pos="0 0 -0.015" euler="0 0 0">
+                  <joint name="J05_ANKLE_ROLL_L" axis="1 0 0" range="-0.2618 0.2618" />
+                  <inertial pos="0.01456057 0.00000119 -0.02219893" mass="0.71786765" fullinertia="0.00057796 0.00276500 0.00292373 0.00002888 0.00014638 0.00000205" />
+                  <geom name="LINK_ANKLE_ROLL_L-0" type="mesh" pos="0 0 0" euler="0 0 0" mesh="LINK_ANKLE_ROLL_L-hull" />
+                  <body name="LINK_FOOT_L" pos="0.0170 0.00166 -0.04631" euler="0 0 0">
+                    <inertial pos="0 0 0" mass="1e-3" fullinertia="1e-12 1e-12 1e-12 0 0 0" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LINK_HIP_PITCH_R" pos="0.01541 -0.076141 -0.061208" euler="0 0 0">
+        <joint name="J06_HIP_PITCH_R" axis="0 0.96593 0.25882" range="-3.141 2.443" />
+        <inertial pos="0.01021848 -0.04516729 -0.01221388" mass="1.68024369" fullinertia="0.00229703 0.00202245 0.00218388 0.00006759 0.00001661 -0.00005508" />
+        <geom name="LINK_HIP_PITCH_R-0" type="cylinder" pos="0 -0.049359 -0.013226" euler="0 1.57 0" size="0.048 0.05" />
+        <body name="LINK_HIP_ROLL_R" pos="0.048 -0.04936 -0.013226" euler="0 0 0">
+          <joint name="J07_HIP_ROLL_R" axis="1 0 0" range="-2.094 0.436" />
+          <inertial pos="-0.01847775 -0.00232999 -0.04573211" mass="0.63673573" fullinertia="0.00134870 0.00145899 0.00125531 -0.00004656 -0.00032421 0.00003020" />
+          <geom name="LINK_HIP_ROLL_R-0" type="cylinder" pos="-0.032 0 -0.07" euler="0 0 0" size="0.06 0.01" />
+          <body name="LINK_HIP_YAW_R" pos="-0.03139 0.0015966 -0.086016" euler="0 0 0">
+            <joint name="J08_HIP_YAW_R" axis="0 0 1" range="-4.014 1.57" />
+            <inertial pos="-0.00365713 -0.00305643 -0.09626805" mass="1.83146024" fullinertia="0.01744785 0.01738677 0.00378522 -0.00007886 -0.00119524 -0.00052274" />
+            <geom name="LINK_HIP_YAW_R-0" type="cylinder" pos="0 0 -0.08" euler="0 0 0" size="0.06 0.06" />
+            <geom name="LINK_HIP_YAW_R-1" type="cylinder" pos="-0.026 0.038 -0.236" euler="1.57 0 0" size="0.05 0.01" />
+            <geom name="LINK_HIP_YAW_R-2" type="cylinder" pos="-0.026 -0.038 -0.236" euler="1.57 0 0" size="0.05 0.01" />
+            <body name="LINK_KNEE_PITCH_R" pos="-0.02602 2.8566E-05 -0.23655" euler="0 0 0">
+              <joint name="J09_KNEE_PITCH_R" axis="0 1 0" range="-0.3491 2.3911" />
+              <inertial pos="-0.00985503 -0.00214867 -0.11898555" mass="4.29186385" fullinertia="0.05277030 0.05446054 0.00563558 0.00007617 -0.00582343 0.00054823" />
+              <geom name="LINK_KNEE_PITCH_R-0" type="cylinder" pos="0 0 0" euler="1.57 0 0" size="0.065 0.02" />
+              <geom name="LINK_KNEE_PITCH_R-1" type="box" pos="-0.02 0 -0.20" euler="0 0.2 0" size="0.04 0.03 0.08" />
+              <body name="LINK_ANKLE_PITCH_R" pos="-0.026756 -0.00041994 -0.36305" euler="0 0 0">
+                <joint name="J10_ANKLE_PITCH_R" axis="0 1 0" range="-0.6807 0.7243" />
+                <inertial pos="0.00073183 0 -0.00669428" mass="0.11534469" fullinertia="0.00001327 0.00001511 0.00001272 0 -0.00000119 0" />
+                <geom name="LINK_ANKLE_PITCH_R-0" type="mesh" pos="0 0 0" euler="0 0 0" mesh="LINK_ANKLE_PITCH_R-hull" />
+                <body name="LINK_ANKLE_ROLL_R" pos="0 0 -0.015" euler="0 0 0">
+                  <joint name="J11_ANKLE_ROLL_R" axis="1 0 0" range="-0.2618 0.2618" />
+                  <inertial pos="0.01470675 0.00001452 -0.02226584" mass="0.71559163" fullinertia="0.00057544 0.00275723 0.00291607 -0.00003022 0.00014346 -0.00000194" />
+                  <geom name="LINK_ANKLE_ROLL_R-0" type="mesh" pos="0 0 0" euler="0 0 0" mesh="LINK_ANKLE_ROLL_R-hull" />
+                  <body name="LINK_FOOT_R" pos="0.0170 -0.00166 -0.04631" euler="0 0 0">
+                    <inertial pos="0 0 0" mass="1e-3" fullinertia="1e-12 1e-12 1e-12 0 0 0" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LINK_TORSO_YAW" pos="0.01216 0 0.0809" euler="0 0 0">
+        <joint name="J12_WAIST_YAW" axis="0 0 1" range="-4.014 1.57" />
+        <inertial pos="-0.01140718 -0.00348592 0.16283761" mass="9.01442210" fullinertia="0.08768307 0.06846297 0.05731852 0.00033732 0.00521370 0.00001900" />
+        <geom name="LINK_TORSO_YAW-0" type="box" pos="0.0 0 0.04" euler="0 0 0" size="0.075 0.085 0.04" />
+        <geom name="LINK_TORSO_YAW-1" type="box" pos="0 0 0.16" euler="0 0 0" size="0.09 0.1 0.1" />
+        <body name="LINK_SHOULDER_PITCH_L" pos="-0.027105 0.12916 0.21549" euler="0 0 0">
+          <joint name="J13_SHOULDER_PITCH_L" axis="0 0.99803 0.062791" range="-2.9671 2.7925" />
+          <inertial pos="-0.00687390 0.05624677 -0.01564153" mass="0.93215458" fullinertia="0.00123482 0.00072034 0.00100386 0.00005768 -0.00002372 0.00018994" />
+          <body name="LINK_SHOULDER_ROLL_L" pos="-0.0371 0.066941 -0.020838" euler="0 0 0">
+            <joint name="J14_SHOULDER_ROLL_L" axis="1 0 0" range="-0.6108 2.3562" />
+            <inertial pos="0.03741198 0.00677175 -0.02678007" mass="0.51081280" fullinertia="0.00099276 0.00129412 0.00093889 0.00000156 -0.00000333 0.00012129" />
+            <geom name="LINK_SHOULDER_ROLL_L-0" type="cylinder" pos="0.039 0 0" euler="0 1.57 0" size="0.05 0.05" />
+            <geom name="LINK_SHOULDER_ROLL_L-1" type="cylinder" pos="0.04 0.02 -0.068" euler="0.08 0 0" size="0.04 0.008" />
+            <body name="LINK_SHOULDER_YAW_L" pos="0.0371 0.017645 -0.070132" euler="0 0 0">
+              <joint name="J15_SHOULDER_YAW_L" axis="0 -0.062803 0.99803" range="-2.618 2.618" />
+              <inertial pos="-0.00084545 0.00219391 -0.04566495" mass="0.90913792" fullinertia="0.00162163 0.00150870 0.00078740 -0.00000177 -0.00000997 0.00001196" />
+              <geom name="LINK_SHOULDER_YAW_L-0" type="cylinder" pos="0.0 0.0 -0.038" euler="0.08 0 0" size="0.04 0.016" />
+              <geom name="LINK_SHOULDER_YAW_L-1" type="cylinder" pos="0.0 0.008 -0.105" euler="-1.49 0 0" size="0.04 0.0375" />
+              <body name="LINK_ELBOW_PITCH_L" pos="0 0.0065994 -0.10487" euler="0 0 0">
+                <joint name="J16_ELBOW_PITCH_L" axis="0.0027243 0.99802 0.062803" range="-2.1948 0.7374" />
+                <inertial pos="0.00298237 0.00186711 -0.06518459" mass="1.38061447" fullinertia="0.00588024 0.00593736 0.00083553 -0.00002816 0.00030012 0.00046397" />
+                <geom name="LINK_ELBOW_PITCH_L-0" type="cylinder" pos="0.0 0.007 -0.105" euler="-1.49 0 0" size="0.035 0.035" />
+                <body name="LINK_ELBOW_YAW_L" pos="0.013817 0.0097723 -0.1547" euler="0 0 0">
+                  <joint name="J17_ELBOW_YAW_L" axis="-0.21479 -0.061921 0.9747" range="-2.618 2.618" />
+                  <inertial pos="0.02016404 0.00026082 -0.08990721" mass="0.46651916" fullinertia="0.00167348 0.00173094 0.00039325 0.00000913 0.00030658 -0.00004087" />
+                  <geom name="LINK_ELBOW_YAW_L-0" type="cylinder" pos="0.01 0.008 -0.05" euler="0 -0.25 0" size="0.03 0.035" />
+                  <body name="LINK_ELBOW_END_L" pos="0.03 -0.02 -0.14" euler="0 0 0">
+                    <inertial pos="0 0 0" mass="1e-3" fullinertia="1e-12 1e-12 1e-12 0 0 0" />
+                    <geom name="LINK_ELBOW_END_L-0" type="sphere" pos="0 0 0" euler="0 0 0" size="0.05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="LINK_SHOULDER_PITCH_R" pos="-0.027105 -0.12916 0.21549" euler="0 0 0">
+          <joint name="J18_SHOULDER_PITCH_R" axis="0 0.99803 -0.062791" range="-2.9671 2.7925" />
+          <inertial pos="-0.00682535 -0.05628532 -0.01567159" mass="0.92914080" fullinertia="0.00123547 0.00071785 0.00100508 -0.00005830 -0.00002503 -0.00018920" />
+          <body name="LINK_SHOULDER_ROLL_R" pos="-0.0371 -0.066941 -0.020838" euler="0 0 0">
+            <joint name="J19_SHOULDER_ROLL_R" axis="1 0 0" range="-2.3562 0.6108" />
+            <inertial pos="0.03745836 -0.00675724 -0.02671114" mass="0.50967809" fullinertia="0.00099158 0.00129182 0.00093761 -0.00000134 -0.00000304 -0.00012106" />
+            <geom name="LINK_SHOULDER_ROLL_R-0" type="cylinder" pos="0.039 0 0" euler="0 1.57 0" size="0.05 0.05" />
+            <geom name="LINK_SHOULDER_ROLL_R-1" type="cylinder" pos="0.04 -0.02 -0.068" euler="-0.08 0 0" size="0.04 0.008" />
+            <body name="LINK_SHOULDER_YAW_R" pos="0.0371 -0.017644 -0.070132" euler="0 0 0">
+              <joint name="J20_SHOULDER_YAW_R" axis="0 0.062791 0.99803" range="-2.618 2.618" />
+              <inertial pos="-0.00081742 -0.00217677 -0.04566906" mass="0.90851688" fullinertia="0.00162102 0.00150799 0.00078668 0.00000094 -0.00001055 -0.00001216" />
+              <geom name="LINK_SHOULDER_YAW_R-0" type="cylinder" pos="0.0 0.0 -0.038" euler="-0.08 0 0" size="0.04 0.016" />
+              <geom name="LINK_SHOULDER_YAW_R-1" type="cylinder" pos="0.0 -0.008 -0.105" euler="1.49 0 0" size="0.04 0.0375" />
+              <body name="LINK_ELBOW_PITCH_R" pos="0 -0.006598 -0.10487" euler="0 0 0">
+                <joint name="J21_ELBOW_PITCH_R" axis="0.0027243 0.99802 -0.06279" range="-2.1948 0.7374" />
+                <inertial pos="0.00302244 -0.00191447 -0.06521149" mass="1.38162913" fullinertia="0.00587907 0.00593696 0.00083539 0.00002756 0.00029909 -0.00046493" />
+                <geom name="LINK_ELBOW_PITCH_R-0" type="cylinder" pos="0.0 -0.007 -0.105" euler="1.49 0 0" size="0.035 0.035" />
+                <body name="LINK_ELBOW_YAW_R" pos="0.013817 -0.0097704 -0.1547" euler="0 0 0">
+                  <joint name="J22_ELBOW_YAW_R" axis="-0.21479 0.061909 0.9747" range="-2.618 2.618" />
+                  <inertial pos="0.02021657 -0.00026434 -0.08993096" mass="0.46648073" fullinertia="0.00167086 0.00172726 0.00039220 -0.00000942 0.00030396 0.00004086" />
+                  <geom name="LINK_ELBOW_YAW_R-0" type="cylinder" pos="0.01 -0.008 -0.05" euler="0 -0.25 0" size="0.03 0.035" />
+                  <body name="LINK_ELBOW_END_R" pos="0.03 0.02 -0.14" euler="0 0 0">
+                    <inertial pos="0 0 0" mass="1e-3" fullinertia="1e-12 1e-12 1e-12 0 0 0" />
+                    <geom name="LINK_ELBOW_END_R-0" type="sphere" pos="0 0 0" euler="0 0 0" size="0.05" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="LINK_HEAD_YAW" pos="-0.017638 0 0.2961" euler="0 0 0">
+          <joint name="J23_HEAD_YAW" axis="0 0 1" range="-0.6109 0.6109" />
+          <inertial pos="0.00358213 0.00030109 0.08822633" mass="0.84510036" fullinertia="0.00428261 0.00500542 0.00313801 -0.00000647 0.00048256 0.00000033" />
+          <geom name="LINK_HEAD_YAW-0" type="sphere" pos="0 0 0.1" euler="0 0 0" size="0.1" />
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="J00_HIP_PITCH_L" joint="J00_HIP_PITCH_L" kp="320" kv="12" ctrlrange="-3.141 2.443" forcerange="-164 164" />
+    <position name="J01_HIP_ROLL_L" joint="J01_HIP_ROLL_L" kp="320" kv="12" ctrlrange="-0.436 2.094" forcerange="-164 164" />
+    <position name="J02_HIP_YAW_L" joint="J02_HIP_YAW_L" kp="100" kv="4" ctrlrange="-1.57 4.014" forcerange="-61 61" />
+    <position name="J03_KNEE_PITCH_L" joint="J03_KNEE_PITCH_L" kp="320" kv="12" ctrlrange="-0.3491 2.3911" forcerange="-164 164" />
+    <position name="J04_ANKLE_PITCH_L" joint="J04_ANKLE_PITCH_L" kp="165" kv="7" ctrlrange="-0.6807 0.7243" forcerange="-61 61" />
+    <position name="J05_ANKLE_ROLL_L" joint="J05_ANKLE_ROLL_L" kp="165" kv="7" ctrlrange="-0.2618 0.2618" forcerange="-61 61" />
+    <position name="J06_HIP_PITCH_R" joint="J06_HIP_PITCH_R" kp="320" kv="12" ctrlrange="-3.141 2.443" forcerange="-164 164" />
+    <position name="J07_HIP_ROLL_R" joint="J07_HIP_ROLL_R" kp="320" kv="12" ctrlrange="-2.094 0.436" forcerange="-164 164" />
+    <position name="J08_HIP_YAW_R" joint="J08_HIP_YAW_R" kp="100" kv="4" ctrlrange="-4.014 1.57" forcerange="-61 61" />
+    <position name="J09_KNEE_PITCH_R" joint="J09_KNEE_PITCH_R" kp="320" kv="12" ctrlrange="-0.3491 2.3911" forcerange="-164 164" />
+    <position name="J10_ANKLE_PITCH_R" joint="J10_ANKLE_PITCH_R" kp="165" kv="7" ctrlrange="-0.6807 0.7243" forcerange="-61 61" />
+    <position name="J11_ANKLE_ROLL_R" joint="J11_ANKLE_ROLL_R" kp="165" kv="7" ctrlrange="-0.2618 0.2618" forcerange="-61 61" />
+    <position name="J12_WAIST_YAW" joint="J12_WAIST_YAW" kp="100" kv="4" ctrlrange="-4.014 1.57" forcerange="-61 61" />
+    <position name="J13_SHOULDER_PITCH_L" joint="J13_SHOULDER_PITCH_L" kp="100" kv="4" ctrlrange="-2.9671 2.7925" forcerange="-61 61" />
+    <position name="J14_SHOULDER_ROLL_L" joint="J14_SHOULDER_ROLL_L" kp="100" kv="4" ctrlrange="-0.6108 2.3562" forcerange="-61 61" />
+    <position name="J15_SHOULDER_YAW_L" joint="J15_SHOULDER_YAW_L" kp="100" kv="4" ctrlrange="-2.618 2.618" forcerange="-61 61" />
+    <position name="J16_ELBOW_PITCH_L" joint="J16_ELBOW_PITCH_L" kp="100" kv="4" ctrlrange="-2.1948 0.7374" forcerange="-61 61" />
+    <position name="J17_ELBOW_YAW_L" joint="J17_ELBOW_YAW_L" kp="100" kv="4" ctrlrange="-2.618 2.618" forcerange="-61 61" />
+    <position name="J18_SHOULDER_PITCH_R" joint="J18_SHOULDER_PITCH_R" kp="100" kv="4" ctrlrange="-2.9671 2.7925" forcerange="-61 61" />
+    <position name="J19_SHOULDER_ROLL_R" joint="J19_SHOULDER_ROLL_R" kp="100" kv="4" ctrlrange="-2.3562 0.6108" forcerange="-61 61" />
+    <position name="J20_SHOULDER_YAW_R" joint="J20_SHOULDER_YAW_R" kp="100" kv="4" ctrlrange="-2.618 2.618" forcerange="-61 61" />
+    <position name="J21_ELBOW_PITCH_R" joint="J21_ELBOW_PITCH_R" kp="100" kv="4" ctrlrange="-2.1948 0.7374" forcerange="-61 61" />
+    <position name="J22_ELBOW_YAW_R" joint="J22_ELBOW_YAW_R" kp="100" kv="4" ctrlrange="-2.618 2.618" forcerange="-61 61" />
+    <position name="J23_HEAD_YAW" joint="J23_HEAD_YAW" kp="100" kv="4" ctrlrange="-0.6109 0.6109" forcerange="-61 61" />
+  </actuator>
+  <sensor>
+    <contact name="ground_LINK_BASE" geom1="floor" body2="LINK_BASE" data="found" num="1" />
+    <contact name="ground_LINK_HIP_PITCH_L" geom1="floor" body2="LINK_HIP_PITCH_L" data="found" num="1" />
+    <contact name="ground_LINK_HIP_ROLL_L" geom1="floor" body2="LINK_HIP_ROLL_L" data="found" num="1" />
+    <contact name="ground_LINK_HIP_YAW_L" geom1="floor" body2="LINK_HIP_YAW_L" data="found" num="1" />
+    <contact name="ground_LINK_KNEE_PITCH_L" geom1="floor" body2="LINK_KNEE_PITCH_L" data="found" num="1" />
+    <contact name="ground_LINK_ANKLE_PITCH_L" geom1="floor" body2="LINK_ANKLE_PITCH_L" data="found" num="1" />
+    <contact name="footL" geom1="floor" body2="LINK_ANKLE_ROLL_L" data="found" num="1" />
+    <contact name="ground_LINK_HIP_PITCH_R" geom1="floor" body2="LINK_HIP_PITCH_R" data="found" num="1" />
+    <contact name="ground_LINK_HIP_ROLL_R" geom1="floor" body2="LINK_HIP_ROLL_R" data="found" num="1" />
+    <contact name="ground_LINK_HIP_YAW_R" geom1="floor" body2="LINK_HIP_YAW_R" data="found" num="1" />
+    <contact name="ground_LINK_KNEE_PITCH_R" geom1="floor" body2="LINK_KNEE_PITCH_R" data="found" num="1" />
+    <contact name="ground_LINK_ANKLE_PITCH_R" geom1="floor" body2="LINK_ANKLE_PITCH_R" data="found" num="1" />
+    <contact name="footR" geom1="floor" body2="LINK_ANKLE_ROLL_R" data="found" num="1" />
+    <contact name="ground_LINK_TORSO_YAW" geom1="floor" body2="LINK_TORSO_YAW" data="found" num="1" />
+    <contact name="ground_LINK_SHOULDER_ROLL_L" geom1="floor" body2="LINK_SHOULDER_ROLL_L" data="found" num="1" />
+    <contact name="ground_LINK_SHOULDER_YAW_L" geom1="floor" body2="LINK_SHOULDER_YAW_L" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_PITCH_L" geom1="floor" body2="LINK_ELBOW_PITCH_L" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_YAW_L" geom1="floor" body2="LINK_ELBOW_YAW_L" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_END_L" geom1="floor" body2="LINK_ELBOW_END_L" data="found" num="1" />
+    <contact name="ground_LINK_SHOULDER_ROLL_R" geom1="floor" body2="LINK_SHOULDER_ROLL_R" data="found" num="1" />
+    <contact name="ground_LINK_SHOULDER_YAW_R" geom1="floor" body2="LINK_SHOULDER_YAW_R" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_PITCH_R" geom1="floor" body2="LINK_ELBOW_PITCH_R" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_YAW_R" geom1="floor" body2="LINK_ELBOW_YAW_R" data="found" num="1" />
+    <contact name="ground_LINK_ELBOW_END_R" geom1="floor" body2="LINK_ELBOW_END_R" data="found" num="1" />
+    <contact name="ground_LINK_HEAD_YAW" geom1="floor" body2="LINK_HEAD_YAW" data="found" num="1" />
+    <subtreecom name="com" body="LINK_BASE" />
+    <framepos name="pL" objtype="body" objname="LINK_FOOT_L" />
+    <framepos name="pR" objtype="body" objname="LINK_FOOT_R" />
+  </sensor>
+</mujoco>

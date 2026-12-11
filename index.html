@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#202425" />
+    <link rel="icon" href="/favicon.png" />
+    <title>CityWalk</title>
+    <style>
+      #startup { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: #202425; color: #edece7; font: 15px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; text-align: center; transition: opacity 200ms ease-out; }
+      #startup[data-ready] { opacity: 0; pointer-events: none; }
+      #startup svg { width: min(76vw, 326px); height: auto; overflow: visible; }
+      #startup .sweep { stroke-dasharray: 15 85; animation: walk-route 4.8s linear infinite; }
+      #startup p { margin: 0; max-width: min(82vw, 420px); letter-spacing: .055em; }
+      #startup form[hidden] { display: none; }
+      #startup button { background: #edece7; color: #202425; border: 0; border-radius: 5px; padding: 9px 20px; font: inherit; cursor: pointer; }
+      #startup button:focus-visible { outline: 2px solid #f3af71; outline-offset: 4px; }
+      #startup[data-error] .sweep { animation-play-state: paused; }
+      @keyframes walk-route { to { stroke-dashoffset: -100; } }
+      @media (prefers-reduced-motion: reduce) { #startup { transition: none; } #startup .sweep { animation: none; } }
+    </style>
+  </head>
+  <body style="margin: 0; background: #202425">
+    <div id="startup">
+      <svg viewBox="0 0 312 184" fill="none" aria-hidden="true">
+        <defs>
+          <path id="walk-circuit" pathLength="100" d="M66 59 284 55 Q287 55 287 58 L288 66 Q288 69 285 69 L196 70 Q193 70 193 73 L194 113 Q194 116 191 116 L165 117 Q162 117 163 120 L171 149 166 162 Q166 164 163 164 L64 165 Q61 165 61 162 L60 119 Q60 116 63 116 L95 115 Q98 115 98 112 L98 74 Q98 71 95 71 L43 72 Q40 72 40 75 L41 112 Q41 115 38 115 L27 116 Q24 116 24 113 L23 19 Q23 16 26 16 L36 16 Q39 16 39 19 L40 56 Q40 59 43 59 Z"/>
+        </defs>
+        <g fill="#2c3132" stroke="#484d4d" stroke-width=".85" stroke-linejoin="round">
+          <path d="M209 99 219 91 225 75 280 77 281 109 271 121 280 121 280 151 224 152 213 141 215 130 206 110Z M151 73 151 82 155 82 156 114 152 114 152 121 157 121 160 159 99 159 99 130 101 121 105 121 105 115 100 115 100 83 105 82 105 74Z M152 54 103 54 102 7 151 7Z M249 8 251 12 256 7 275 7 276 45 240 45 240 30 230 24 228 13 216 10 216 7Z"/>
+        </g>
+        <use href="#walk-circuit" stroke="#9a846f" stroke-width="2" />
+        <use class="sweep" href="#walk-circuit" stroke="#ffb677" stroke-width="3" stroke-linecap="round" />
+        <circle cx="66" cy="59" r="4" fill="#202425" stroke="#f2eee6" stroke-width="2"/>
+      </svg>
+      <p id="startup-status" role="status" aria-live="polite">正在打开街区…</p>
+      <form hidden><button type="submit">重新载入</button></form>
+    </div>
+    <div id="root" inert></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

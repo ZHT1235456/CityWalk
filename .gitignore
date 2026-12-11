@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+src-tauri/target/
+src-tauri/gen/
+.env.local
+public/runtime/

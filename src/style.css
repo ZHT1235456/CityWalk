@@ -1,0 +1,704 @@
+:root {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  color: #242a26;
+  background: #e9ece7;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  --paper: rgba(251, 252, 248, 0.95);
+  --ink: #242a26;
+  --muted: #58615a;
+  --rule: #d0d6cd;
+  --shadow: 0 2px 10px #29332e16;
+  --edge: 16px;
+  --dock: 47px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:enabled:hover {
+  background: #dfe5dc;
+}
+button:enabled:active {
+  transform: translateY(1px);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #47594c;
+  outline-offset: 2px;
+}
+button svg,
+.task-status svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+.station {
+  position: relative;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: hidden;
+}
+.workspace,
+.viewport,
+.tags {
+  position: absolute;
+  inset: 0;
+}
+.workspace {
+  isolation: isolate;
+  overflow: hidden;
+  background: #c7cfcc;
+}
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tags {
+  pointer-events: none;
+  overflow: hidden;
+}
+.tags span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+.tags .robot-tag {
+  display: none;
+}
+.topbar {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 3;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.identity,
+.head-actions,
+.view-tools,
+.journey-card,
+.instrument,
+.drawer,
+.map-box,
+.transport {
+  background: var(--paper);
+  border: 1px solid #fcfdf9d9;
+  box-shadow: var(--shadow);
+  border-radius: 9px;
+}
+.identity,
+.head-actions,
+.view-tools,
+.transport,
+.footer-end,
+.play-controls,
+.map-box button,
+.instrument-title,
+.task-status,
+.gait,
+.eyeline,
+.journey-meta,
+.drawer header,
+.drawer > button {
+  display: flex;
+  align-items: center;
+}
+.identity,
+.head-actions {
+  height: 38px;
+  pointer-events: auto;
+}
+.identity {
+  padding: 0 12px;
+}
+.wordmark {
+  font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -1.3px;
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a574c;
+}
+.head-actions,
+.view-tools {
+  gap: 2px;
+  padding: 3px;
+}
+.head-actions button,
+.view-tools button,
+.play-controls button,
+.footer-end select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 5px;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.head-actions .exit {
+  border-radius: 4px;
+  padding: 0 8px;
+}
+.view-tools,
+.journey-card,
+.instrument,
+.drawer,
+.map-box {
+  position: absolute;
+}
+.view-tools {
+  left: 50%;
+  top: var(--edge);
+  transform: translateX(-50%);
+  height: 38px;
+}
+.view-tools button {
+  width: 32px;
+  height: 29px;
+  padding: 0;
+}
+.tool-divider {
+  align-self: center;
+  width: 1px;
+  height: 17px;
+  margin: 0 3px;
+  background: #a5aba466;
+}
+.view-tools button[aria-pressed='true'],
+.play-controls .primary {
+  background: var(--ink);
+  color: white;
+}
+.view-tools button[aria-pressed='true']:hover,
+.play-controls .primary:hover:enabled {
+  background: #414b43;
+}
+.journey-card,
+.instrument,
+.drawer {
+  top: calc(var(--edge) + 48px);
+}
+.journey-card {
+  left: var(--edge);
+  width: 157px;
+  padding: 10px 13px;
+}
+.eyeline,
+.journey-meta,
+.loop-note {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.eyeline {
+  gap: 7px;
+}
+.journey-card .eyeline {
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.journey-meta,
+.drawer header {
+  justify-content: space-between;
+}
+.track {
+  height: 3px;
+  border-radius: 2px;
+  background: #dce2d9;
+  margin: 5px 0;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #58645d;
+}
+.task-status {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  gap: 5px;
+  font-size: 11px;
+}
+.task-status svg {
+  width: 14px;
+  height: 14px;
+}
+.task-status b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: Consolas, monospace;
+}
+.instrument {
+  right: var(--edge);
+  width: clamp(240px, 19.5vw, 310px);
+  padding: 0 9px 7px;
+}
+.instrument.compact {
+  width: auto;
+  padding-bottom: 0;
+}
+.instrument-title,
+.map-box button {
+  width: 100%;
+  height: 34px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 2px;
+}
+.instrument-title svg:last-child,
+.map-box button svg:last-child {
+  margin-left: auto;
+  width: 13px;
+}
+.instrument.compact .instrument-title svg:last-child {
+  transform: rotate(-90deg);
+}
+.instrument dl div {
+  font-size: 11px;
+}
+.instrument dt,
+.loop-note,
+.gait,
+.metric small,
+.fps,
+.scrub {
+  color: var(--muted);
+}
+.eye-view, .depth-off {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+}
+.eye-view {
+  display: block;
+  height: auto;
+  background: #222822;
+}
+.depth-media, .depth-off {
+  overflow: hidden;
+  color: #edf2f5;
+  background: #14202f;
+  border-radius: 5px;
+}
+.depth-off {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #bcc8ce;
+}
+.depth-toolbar, .depth-key, .depth-reading, .depth-miss {
+  display: flex;
+  align-items: center;
+}
+.depth-toolbar {
+  justify-content: space-between;
+  min-height: 25px;
+  padding: 1px 8px 0 5px;
+}
+.depth-source { position: relative; }
+.depth-source select {
+  appearance: none;
+  border: 0;
+  color: #e3ebed;
+  background: #14202f;
+  cursor: pointer;
+  font: 500 11px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+  padding: 2px 18px 2px 4px;
+}
+.depth-source svg {
+  width: 10px; height: 10px;
+  position: absolute;
+  right: 3px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.depth-reading { gap: 5px; font: 600 11px/1.3 Consolas, "Microsoft YaHei", monospace; }
+.depth-reading svg { width: 12px; height: 12px; color: #a6b6c6; }
+.depth-field {
+  aspect-ratio: 16 / 9;
+  display: grid; align-items: center;
+}
+.depth-plane { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.depth-plane.sampled { aspect-ratio: 3 / 1; }
+.depth-view {
+  display: block; width: 100%; height: 100%;
+  cursor: crosshair; touch-action: none;
+}
+.depth-view:focus-visible, .depth-source select:focus-visible {
+  outline: 2px solid #e5eef3; outline-offset: -2px;
+}
+.depth-plane.sampled .depth-view { image-rendering: pixelated; }
+.depth-probe {
+  position: absolute; pointer-events: none;
+  width: 11px; height: 11px;
+  border: 1px solid #fff9e9; border-radius: 50%;
+  box-shadow: 0 0 0 1px #172132bd, inset 0 0 0 1px #17213286;
+  transform: translate(-50%, -50%);
+}
+.depth-key { gap: 9px; padding: 6px 8px 5px; }
+.depth-ruler { flex: 1; min-width: 0; }
+.depth-ruler > i { display: block; height: 4px; border-radius: 1px; }
+.depth-ruler > div { position: relative; height: 12px; }
+.depth-ruler span { position: absolute; top: 2px; font: 10px/1 Consolas, monospace; color: #d7dfe8; }
+.depth-ruler span:nth-child(2) { left: 33.333%; transform: translateX(-50%); }
+.depth-ruler span:nth-child(3) { left: 66.667%; transform: translateX(-50%); }
+.depth-ruler span:last-child { right: 0; }
+.depth-miss { gap: 4px; font-size: 10px; color: #c0cdd8; white-space: nowrap; }
+.depth-miss i { width: 8px; height: 8px; background: #14202f; border: 1px solid #788b9a; border-radius: 2px; }
+.depth-note { display: block; padding: 0 8px 5px; font-size: 10px; }
+.vision-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 6px 0;
+}
+.vision-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 1px;
+  padding: 2px;
+  background: #e9ede6;
+  border-radius: 5px;
+}
+.vision-switch button {
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 3px;
+  color: var(--muted);
+}
+.vision-switch button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #252d2525;
+}
+.clearance {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.clearance b {
+  font:
+    600 11px Consolas,
+    monospace;
+  color: var(--ink);
+}
+.gait span {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.gait b {
+  font-weight: 500;
+}
+.gait .grounded b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.instrument dl {
+  margin: 6px 0;
+}
+.instrument dl div {
+  display: flex;
+  justify-content: space-between;
+  line-height: 20px;
+}
+.instrument dd {
+  margin: 0;
+}
+.gait {
+  gap: 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  font-size: 10px;
+}
+.gait svg {
+  width: 13px;
+  height: 13px;
+}
+.map-box {
+  left: var(--edge);
+  bottom: var(--edge);
+  padding: 0 9px;
+}
+.map-box.open {
+  width: 205px;
+  padding-bottom: 7px;
+}
+.map-box canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.map-box .map-credit {
+  width: 100%;
+  justify-content: flex-start;
+  height: auto;
+  padding: 4px 1px 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+.notice {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  padding: 12px 18px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.notice button {
+  vertical-align: middle;
+  margin-left: 9px;
+}
+.drawer {
+  z-index: 5;
+  right: var(--edge);
+  width: 255px;
+  max-height: calc(100% - 129px);
+  overflow: auto;
+  padding: 12px 14px 14px;
+  background: #fafbf7;
+}
+.drawer header {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.drawer header button {
+  display: flex;
+  padding: 4px;
+}
+.drawer p,
+.drawer summary {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.drawer summary {
+  cursor: pointer;
+}
+.drawer a {
+  color: var(--ink);
+}
+.drawer > button {
+  width: 100%;
+  min-height: 35px;
+  gap: 9px;
+  margin: 4px 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 0 9px;
+  font-size: 13px;
+}
+.drawer iframe {
+  border: 0;
+  width: 100%;
+  height: min(43vh, 335px);
+  margin-top: 8px;
+}
+.switches label,
+.sensor-options label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 1px;
+}
+input {
+  accent-color: #4c5a50;
+}
+.sensor-options {
+  border-top: 1px solid var(--rule);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.transport {
+  position: absolute;
+  bottom: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  min-height: var(--dock);
+  padding: 5px 10px;
+  gap: clamp(13px, 2.1vw, 34px);
+  white-space: nowrap;
+}
+.play-controls,
+.footer-end {
+  gap: 4px;
+}
+.play-controls .primary {
+  font-weight: 600;
+  min-width: 64px;
+}
+.play-controls > button:not(.primary) {
+  padding: 0 6px;
+}
+.metric,
+.scrub {
+  display: grid;
+  gap: 1px;
+}
+.metric small,
+.scrub {
+  font-size: 10px;
+}
+.metric b {
+  font:
+    600 16px/1.05 Consolas,
+    'Segoe UI',
+    sans-serif;
+}
+.metric em {
+  font: 10px 'Segoe UI';
+  color: var(--muted);
+}
+.footer-end select {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  background: #f0f3ec;
+  color: var(--ink);
+}
+.fps {
+  font:
+    10px Consolas,
+    monospace;
+  margin-right: 4px;
+}
+.closed {
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.closed button {
+  padding: 9px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+@media (max-width: 960px) {
+  :root {
+    --edge: 10px;
+  }
+  .journey-card {
+    width: 153px;
+  }
+  .instrument {
+    width: 212px;
+  }
+  .transport {
+    gap: 12px;
+  }
+  .fps {
+    display: none;
+  }
+  .map-box.open {
+    bottom: calc(var(--edge) + 50px);
+  }
+}
+@media (max-width: 760px) {
+  .view-tools button { width: 26px; }
+  .map-box {
+    bottom: calc(var(--edge) + 51px);
+  }
+  .instrument {
+    width: 198px;
+  }
+  .vision-switch button {
+    padding: 2px 4px;
+  }
+  .journey-card {
+    width: 133px;
+  }
+  .head-actions button {
+    gap: 4px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 580px) {
+  .head-actions button {
+    font-size: 11px;
+  }
+  .view-tools {
+    top: calc(var(--edge) + 46px);
+    left: var(--edge);
+    transform: none;
+  }
+  .journey-card {
+    top: calc(var(--edge) + 91px);
+  }
+  .instrument {
+    width: 177px;
+  }
+  .transport {
+    gap: 9px;
+    padding: 4px 7px;
+  }
+  .metric b {
+    font-size: 14px;
+  }
+  .metric.pace {
+    display: none;
+  }
+}
+@media (max-height: 570px) {
+  .instrument dl div {
+    line-height: 17px;
+  }
+  .map-box.open {
+    max-width: 148px;
+  }
+}
