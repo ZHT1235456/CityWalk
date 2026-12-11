@@ -1,9 +1,10 @@
 \documentclass[11pt,a4paper]{ctexart}
 
-\usepackage[margin=1.9cm, top=2.0cm, bottom=2.0cm]{geometry}
+\usepackage[margin=1.75cm, top=1.8cm, bottom=1.8cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{subcaption}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
@@ -216,31 +217,82 @@
 
 \section{软件运行实景与界面展示}
 
-图~\ref{fig:workbench} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行时的主视窗工作台、临时取件交接画面以及机器人第一人称头部彩色实景与表面测距深度图对照。
+图~\ref{fig:workbench}、图~\ref{fig:street_details} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行的 11 组关键实景画面，覆盖启动引导、双视角工作台、临时取件交接、暮色与日光沿街商铺、五级台阶平台、街口牵犬与行人让行、人物及机器人细节建模，以及第一人称彩色表面测距对照。
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{0.49\textwidth}
+\begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{fig_citywalk.png}
-  \caption{社区步行闭环与双视角工作台}
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_startup.png}
+  \caption{启动路线动画界面}
 \end{subfigure}\hfill
-\begin{subfigure}[b]{0.49\textwidth}
+\begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth]{fig_errand.png}
-  \caption{靠边停靠快递柜并从托盘取件}
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_citywalk.png}
+  \caption{社区步行双视角工作台}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_errand.png}
+  \caption{靠边停靠快递柜取件}
 \end{subfigure}
-\caption{CityWalk 0.4.1 桌面端数字孪生主界面与临时任务实景}
+
+\vspace{4pt}
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_lighting.png}
+  \caption{暮色沿街商铺光影实景}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_street.png}
+  \caption{97\,m 连续沿街底商全景}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_shopfront.png}
+  \caption{沿街五级台阶平台与橱窗}
+\end{subfigure}
+\caption{CityWalk 0.4.1 桌面端启动引导、工作台界面、取件任务与连续街区实景}
 \label{fig:workbench}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{fig_depth.png}
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_streetwalk.png}
+  \caption{社区街口老人牵犬场景}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_gait.png}
+  \caption{街口行人让行与步态近景}
+\end{subfigure}
+
+\vspace{4pt}
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_pedestrians.png}
+  \caption{行人面部、编发与手部建模}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_chest.png}
+  \caption{PM01-EDU 胸甲穿孔网罩与背板}
+\end{subfigure}
+\caption{动态交通参与者、步态避让与机身细节建模实景}
+\label{fig:street_details}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{fig_depth.png}
 \caption{同一仿真时刻下的头部第一人称实景（左）与 $384\times 216$ 表面测距彩色深度图（右）}
 \label{fig:depth_compare}
 \end{figure}
 
+\FloatBarrier
 \section{系统量化验收与实测表现}
 
 版本 \texttt{0.4.1} 在离线单文件分发、长程步态净空、感知模型泛化及动力学动作恢复四个维度均通过了独立复测，核心实测指标汇总于表~\ref{tab:metrics}。
@@ -263,8 +315,10 @@
 \end{tabularx}
 \end{table}
 
+\FloatBarrier
 \begin{thebibliography}{9}
-\small
+\footnotesize
+\setlength{\itemsep}{2pt}
 \bibitem{supermimic} SuperMimic: Learning Robot Dynamics via Differentiable World Models and Short-Horizon Imagination, \url{https://arxiv.org/abs/2610.28480}, 2026.
 \bibitem{dynamimic} DynaMimic: Contact Wrench Prediction and Lagrangian Forward Dynamics for Whole-Body Tracking, \url{https://arxiv.org/abs/2611.32944}, 2026.
 \bibitem{holomotion2} HoloMotion-2: Whole-Body Motion Foundation Model with Sparse Prior and Flow Matching, \url{https://arxiv.org/abs/2611.41643}, 2026.
