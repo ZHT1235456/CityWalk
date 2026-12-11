@@ -2,6 +2,8 @@
 
 \usepackage[margin=1.9cm, top=2.0cm, bottom=2.0cm]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
@@ -136,70 +138,107 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=0.55cm and 0.65cm,
   font=\footnotesize,
   >=Stealth,
   box/.style={
     rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!10,
-    line width=0.8pt, align=center, minimum height=0.85cm, inner sep=5pt
+    line width=0.8pt, align=center, minimum height=1.55cm, inner sep=5pt
   },
   decision/.style={
-    diamond, aspect=2.1, draw=#1!75!black, fill=#1!12,
+    diamond, aspect=2.3, draw=#1!75!black, fill=#1!12,
     line width=0.8pt, align=center, inner sep=2pt
   },
   group/.style={
-    rectangle, rounded corners=6pt, draw=#1!50!black, dashed, fill=#1!4,
-    line width=0.7pt, inner sep=8pt
+    rectangle, rounded corners=6pt, draw=#1!55!black, dashed, fill=#1!4,
+    line width=0.75pt
   },
-  arr/.style={->, line width=0.85pt, draw=PrimarySlate!85!black},
-  darr/.style={->, dashed, line width=0.8pt, draw=PrimaryPurple!80!black}
+  arr/.style={->, line width=0.9pt, draw=PrimarySlate!85!black},
+  darr/.style={->, dashed, line width=0.9pt, draw=PrimaryPurple!85!black}
 ]
 
 % 顶层：场景与多模态感知
-\node[box=PrimaryTeal, text width=3.1cm] (env) {\textbf{三维城市数字孪生场景}\\ \scriptsize 局部ENU街区 · 9,771静态碰撞体\\ \scriptsize 189动态行人/犬只/牵引绳};
-\node[box=PrimaryTeal, right=0.7cm of env, text width=3.3cm] (sensor) {\textbf{多模态虚拟传感器}\\ \scriptsize $49\times 9$前向深度 · 双高度96方位激光\\ \scriptsize $384\times 216$头部彩色表面测距};
-\node[box=PrimaryTeal, right=0.7cm of sensor, text width=3.1cm] (map) {\textbf{动态4D语义场景图}\\ \scriptsize \textit{SuperMap} 实例关联与状态记忆\\ \scriptsize 行人短时速度预测与轨迹外推};
+\node[box=PrimaryTeal, text width=3.5cm] (env) {\textbf{三维城市数字孪生场景}\\ \scriptsize 局部 ENU 街区 · 9,771 碰撞体\\ \scriptsize 189 动态行人/犬只/牵引绳};
+\node[box=PrimaryTeal, right=0.65cm of env, text width=3.6cm] (sensor) {\textbf{多模态虚拟传感器}\\ \scriptsize $49\times 9$ 前向深度 · 96 方位激光\\ \scriptsize $384\times 216$ 头部彩色表面测距};
+\node[box=PrimaryTeal, right=0.65cm of sensor, text width=3.5cm] (map) {\textbf{动态 4D 语义场景图}\\ \scriptsize \textit{SuperMap} 实例关联与记忆\\ \scriptsize 行人短时速度预测与轨迹外推};
 
 % 中层：AI决策与安全核验
-\node[box=PrimaryBlue, below=0.85cm of env, text width=3.1cm] (occ) {\textbf{深度占用分类网络}\\ \scriptsize 深度窗口 $\rightarrow$ 前进占用概率\\ \scriptsize 召回率 81.17\% / 精确率 87.06\%};
-\node[box=PrimaryBlue, below=0.85cm of sensor, text width=3.3cm] (cfm) {\textbf{CFM条件流匹配绕行}\\ \scriptsize \textit{PASSAGE} 5步积分生成偏移\\ \scriptsize 候选路径与高程落脚点融合};
-\node[box=PrimaryBlue, below=0.85cm of map, text width=3.1cm] (safety) {\textbf{独立几何安全核验}\\ \scriptsize \textit{Social-WM} 风险评分 + 包络检查\\ \scriptsize 机身/摆动鞋底/鞋尖净空校验};
+\node[box=PrimaryBlue, below=1.15cm of env, text width=3.5cm] (occ) {\textbf{深度占用分类网络}\\ \scriptsize 深度窗口 $\rightarrow$ 前进占用概率\\ \scriptsize 召回率 81.17\% / 精确率 87.06\%};
+\node[box=PrimaryBlue, below=1.15cm of sensor, text width=3.6cm] (cfm) {\textbf{CFM 条件流匹配绕行}\\ \scriptsize \textit{PASSAGE} 5 步积分生成偏移\\ \scriptsize 候选路径与高程落脚点融合};
+\node[box=PrimaryBlue, below=1.15cm of map, text width=3.5cm] (safety) {\textbf{独立几何安全核验}\\ \scriptsize \textit{Social-WM} 风险评分 + 包络\\ \scriptsize 机身/摆动鞋底/鞋尖净空校验};
 
 % 决策菱形
-\node[decision=AccentCoral, below=0.85cm of cfm, text width=3.1cm] (mode) {\textbf{状态与任务仲裁}\\ \scriptsize 常规巡航 / 临时任务 / 受撞失稳?};
+\node[decision=AccentCoral, below=0.75cm of cfm, text width=3.2cm] (mode) {\textbf{状态与任务仲裁}\\ \scriptsize 巡航 / 临时任务 / 失稳?};
 
 % 下层：双模控制执行
-\node[box=PrimaryAmber, below left=0.75cm and 0.65cm of mode, text width=4.0cm] (ik) {\textbf{日常步态与任务控制器}\\ \scriptsize CMU 07\_01 动捕 + 24关节接触IK\\ \scriptsize 变道横向加速度限制 · 台阶逐级落脚\\ \scriptsize 取快递/买菜托盘交接（精度 $\le 2.0\text{\,cm}$）};
-\node[box=PrimaryPurple, below right=0.75cm and 0.65cm of mode, text width=4.0cm] (mujoco) {\textbf{MuJoCo Wasm 动力学控制器}\\ \scriptsize \textit{SuperMimic/DynaMimic} 0.004\,s 积分\\ \scriptsize 前/侧/后空翻（0.25\,s 落地预演）\\ \scriptsize 八向抗撞平衡与倒地快速起身};
+\node[box=PrimaryAmber, below left=0.75cm and 0.35cm of mode, anchor=north east, text width=4.8cm, minimum height=1.85cm] (ik) {\textbf{日常步态与任务控制器}\\ \scriptsize CMU 07\_01 动捕 + 24 关节接触 IK\\ \scriptsize 变道横向加速度限制 · 台阶逐级落脚\\ \scriptsize 取快递/买菜托盘交接（精度 $\le 2.0\text{\,cm}$）};
+\node[box=PrimaryPurple, below right=0.75cm and 0.35cm of mode, anchor=north west, text width=4.8cm, minimum height=1.85cm] (mujoco) {\textbf{MuJoCo Wasm 动力学控制器}\\ \scriptsize \textit{SuperMimic/DynaMimic} 0.004\,s 积分\\ \scriptsize 前/侧/后空翻（0.25\,s 落地预演）\\ \scriptsize 八向抗撞平衡与倒地快速起身};
 
-% 最底层：渲染与桌面交互
-\node[box=PrimarySlate, below=2.35cm of mode, text width=11.4cm] (ui) {\textbf{Tauri 2 + Three.js WebGL 2 数字孪生工作台}\\ \scriptsize 主视窗（跟随/自由/俯视 · 日光/暮色） $\parallel$ 头部第一人称彩色实景与交互式深度图 $\parallel$ 路线总览、0.5$\times$慢放与本地回放};
+% 最底层：渲染与桌面交互（严格锚定在 ik 与 mujoco 下方）
+\coordinate (ctrl_mid) at ($(ik.south)!0.5!(mujoco.south)$);
+\node[box=PrimarySlate, below=0.7cm of ctrl_mid, anchor=north, text width=11.6cm, minimum height=1.15cm] (ui) {\textbf{Tauri 2 + Three.js WebGL 2 数字孪生工作台}\\ \scriptsize 主视窗（跟随/自由/俯视 · 日光/暮色） $\parallel$ 头部第一人称实景与表面测距图 $\parallel$ 路线总览、0.5$\times$慢放与本地回放};
 
-% 分组背景框
+% 分组背景框（顶部留足标签空间）
 \begin{scope}[on background layer]
-  \node[group=PrimaryTeal, fit=(env)(sensor)(map), label={[anchor=north west, text=PrimaryTeal!85!black, font=\scriptsize\bfseries]north west:感知与场景理解层 (0.3\,s 刷新)}] {};
-  \node[group=PrimaryBlue, fit=(occ)(cfm)(safety), label={[anchor=north west, text=PrimaryBlue!85!black, font=\scriptsize\bfseries]north west:AI 规划与安全校验层 (Web Worker / Pyodide)}] {};
+  \coordinate (g1_tl) at ([xshift=-8pt, yshift=18pt]env.north west);
+  \coordinate (g1_br) at ([xshift=8pt, yshift=-8pt]map.south east);
+  \node[group=PrimaryTeal, fit=(g1_tl)(g1_br)] (g1) {};
+  \node[anchor=north west, text=PrimaryTeal!85!black, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-2pt]g1.north west) {感知与场景理解层（0.3\,s 周期刷新）};
+
+  \coordinate (g2_tl) at ([xshift=-8pt, yshift=18pt]occ.north west);
+  \coordinate (g2_br) at ([xshift=8pt, yshift=-8pt]safety.south east);
+  \node[group=PrimaryBlue, fit=(g2_tl)(g2_br)] (g2) {};
+  \node[anchor=north west, text=PrimaryBlue!85!black, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-2pt]g2.north west) {AI 规划与安全校验层（Web Worker / Pyodide）};
 \end{scope}
 
 % 连线
 \draw[arr] (env) -- (sensor);
 \draw[arr] (sensor) -- (map);
-\draw[arr] (sensor) -- (occ);
-\draw[arr] (sensor) -- (cfm);
-\draw[arr] (map) -- (safety);
+\draw[arr] ([xshift=-0.6cm]sensor.south) -- ++(0,-0.32) -| (occ.north);
+\draw[arr] (sensor.south) -- (cfm.north);
+\draw[arr] (map.south) -- (safety.north);
 \draw[arr] (occ) -- (cfm);
 \draw[arr] (cfm) -- (safety);
 \draw[arr] (safety.south) |- (mode.east);
 \draw[arr] (cfm.south) -- (mode.north);
-\draw[arr] (mode.west) -| node[pos=0.25, above, font=\scriptsize, color=PrimaryAmber!85!black]{巡航 / 取货} (ik.north);
-\draw[arr] (mode.east) -| node[pos=0.25, above, font=\scriptsize, color=PrimaryPurple!85!black]{空翻 / 失稳} (mujoco.north);
+\draw[arr] (mode.west) -| node[pos=0.22, above, font=\scriptsize, color=PrimaryAmber!85!black]{巡航 / 取货} (ik.north);
+\draw[arr] (mode.east) -| node[pos=0.22, above, font=\scriptsize, color=PrimaryPurple!85!black]{空翻 / 失稳} (mujoco.north);
 \draw[arr] (ik.south) -- (ik.south |- ui.north);
 \draw[arr] (mujoco.south) -- (mujoco.south |- ui.north);
-\draw[darr] (ui.west) -- ++(-0.55,0) |- node[pos=0.25, left, align=center, font=\scriptsize, color=PrimaryPurple!80!black]{闭环\\反馈} (env.west);
+
+% 左侧外绕闭环反馈线（完全避开所有分组框）
+\coordinate (fb_left) at ([xshift=-14pt]g1.west);
+\draw[darr] (ui.west) -- (ui.west -| fb_left) |- node[pos=0.25, left, align=center, font=\scriptsize, color=PrimaryPurple!85!black]{闭环\\反馈} (env.west);
 
 \end{tikzpicture}
 \caption{CityWalk 人形机器人自主导航、动力学控制与数字孪生可视化闭环流程图}
 \label{fig:flowchart}
+\end{figure}
+
+\section{软件运行实景与界面展示}
+
+图~\ref{fig:workbench} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行时的主视窗工作台、临时取件交接画面以及机器人第一人称头部彩色实景与表面测距深度图对照。
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_citywalk.png}
+  \caption{社区步行闭环与双视角工作台}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{fig_errand.png}
+  \caption{靠边停靠快递柜并从托盘取件}
+\end{subfigure}
+\caption{CityWalk 0.4.1 桌面端数字孪生主界面与临时任务实景}
+\label{fig:workbench}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_depth.png}
+\caption{同一仿真时刻下的头部第一人称实景（左）与 $384\times 216$ 表面测距彩色深度图（右）}
+\label{fig:depth_compare}
 \end{figure}
 
 \section{系统量化验收与实测表现}
