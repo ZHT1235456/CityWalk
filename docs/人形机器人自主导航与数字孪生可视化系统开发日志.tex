@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{ctexart}
 
-\usepackage[margin=1.75cm, top=1.8cm, bottom=1.8cm]{geometry}
+\usepackage[margin=1.75cm, top=1.85cm, bottom=1.85cm, headheight=22pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{subcaption}
@@ -8,16 +8,20 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
+\usepackage{colortbl}
 \usepackage{enumitem}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{setspace}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
 \usepackage{fancyhdr}
-\usepackage[colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!65!black, citecolor=blue!60!black]{hyperref}
+\usepackage[colorlinks=true, linkcolor=PrimaryBlue!85!black, urlcolor=PrimaryBlue!85!black, citecolor=PrimaryBlue!85!black]{hyperref}
 
-% 配色定义
+% 配色体系
 \definecolor{PrimaryBlue}{HTML}{1D4ED8}
 \definecolor{SoftBlue}{HTML}{EFF6FF}
 \definecolor{PrimaryTeal}{HTML}{0F766E}
@@ -26,35 +30,85 @@
 \definecolor{SoftAmber}{HTML}{FFFBEB}
 \definecolor{PrimaryPurple}{HTML}{6D28D9}
 \definecolor{SoftPurple}{HTML}{F5F3FF}
-\definecolor{PrimarySlate}{HTML}{334155}
+\definecolor{PrimarySlate}{HTML}{1E293B}
+\definecolor{MutedSlate}{HTML}{475569}
 \definecolor{SoftSlate}{HTML}{F8FAFC}
 \definecolor{AccentCoral}{HTML}{C2410C}
-\definecolor{SoftCoral}{HTML}{FFF7ED}
+\definecolor{BorderSlate}{HTML}{CBD5E1}
 
-% 页眉页脚
+% 全局行距与段落间距
+\setstretch{1.16}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{2em}
+
+% 页眉页脚美化
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{PrimarySlate} CityWalk 0.4.1 系统开发日志}
-\fancyhead[R]{\small\color{PrimarySlate} 人形机器人自主导航与数字孪生可视化系统}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{MutedSlate}\textbf{CityWalk 0.4.1}\ \textbar\ 系统开发日志}
+\fancyhead[R]{\footnotesize\color{MutedSlate}人形机器人自主导航与数字孪生可视化系统}
+\fancyfoot[C]{\footnotesize\color{MutedSlate}第 \thepage\ 页}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{PrimaryBlue!35}\leaders\hrule height 0.6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
 
-% 列表紧凑设置
-\setlist[itemize]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt, parsep=0pt}
+% 章节标题样式
+\titleformat{\section}
+  {\large\bfseries\color{PrimarySlate}}
+  {\textcolor{PrimaryBlue}{\rule[-2.2pt]{3.2pt}{13pt}}\hspace{0.55em}\thesection}
+  {0.6em}
+  {}
+  [\vspace{2pt}{\color{BorderSlate}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{10pt}{6pt}
 
-\title{\textbf{\Large 人形机器人自主导航与数字孪生可视化系统开发日志}}
-\author{朱华天 \quad GPT-6.2 Astra}
-\date{2026年12月11日 \\[4pt]
-\small\url{https://github.com/ZHT1235456/CityWalk}}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{PrimaryBlue!85!black}}
+  {\thesubsection}
+  {0.55em}
+  {}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% 图表题注样式
+\captionsetup{
+  font={small},
+  labelfont={bf,color=PrimarySlate},
+  textfont={color=PrimarySlate},
+  labelsep=quad,
+  skip=5pt
+}
+\captionsetup[sub]{font={footnotesize}, labelfont={bf,color=MutedSlate}, skip=3pt}
+
+% 列表样式
+\setlist[itemize]{leftmargin=1.5em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2.5pt, topsep=3pt, parsep=0pt}
+
+% 截图细边框辅助宏
+\newcommand{\shot}[2][]{%
+  {\setlength{\fboxsep}{0.6pt}\setlength{\fboxrule}{0.45pt}%
+  \fcolorbox{BorderSlate}{white}{\includegraphics[#1]{#2}}}%
+}
 
 \begin{document}
 
-\maketitle
+% 首页顶部标题区
 \thispagestyle{fancy}
+\begin{center}
+  {\LARGE\bfseries\color{PrimarySlate} 人形机器人自主导航与数字孪生可视化系统开发日志}\\[6pt]
+  {\color{PrimaryBlue}\rule{0.28\textwidth}{1.5pt}}\\[8pt]
+  {\normalsize\color{PrimarySlate} 朱华天 \quad GPT-6.2 Astra}\\[4pt]
+  {\small\color{MutedSlate} 2026年12月11日}\\[4pt]
+  {\small\url{https://github.com/ZHT1235456/CityWalk}}
+\end{center}
+\vspace{4pt}
 
-\begin{tcolorbox}[colback=SoftBlue, colframe=PrimaryBlue!65!black, boxrule=0.6pt, arc=3pt, left=8pt, right=8pt, top=6pt, bottom=6pt]
-\textbf{系统概述}：\textbf{CityWalk}（当前版本 \texttt{0.4.1}）是一款面向 Windows 10/11 x64 的单文件离线桌面模拟器（\texttt{CityWalk.exe}，23.57\,MB）。系统以众擎 \textbf{PM01-EDU} 全身三维模型（25 个原厂部件、24 个驱动关节）为核心载体，在基于真实地理数据构建的约 2,000\,m 城市步行闭环中，实现自主行走、多传感器感知、行人轨迹预测、动态避障、楼梯自适应步态、临时任务执行（取快递、买菜、前/侧/后空翻）以及受撞抗扰与倒地起身的全流程数字孪生仿真。
+\begin{tcolorbox}[
+  enhanced,
+  colback=SoftBlue,
+  colframe=PrimaryBlue!65!black,
+  boxrule=0.6pt,
+  borderline west={3pt}{0pt}{PrimaryBlue},
+  arc=3pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt
+]
+\textbf{\color{PrimaryBlue!85!black}系统概述}：\textbf{CityWalk}（当前版本 \texttt{0.4.1}）是一款面向 Windows 10/11 x64 的单文件离线桌面模拟器（\texttt{CityWalk.exe}，23.57\,MB）。系统以众擎 \textbf{PM01-EDU} 全身三维模型（25 个原厂部件、24 个驱动关节）为核心载体，在基于真实地理数据构建的约 2,000\,m 城市步行闭环中，实现自主行走、多传感器感知、行人轨迹预测、动态避障、楼梯自适应步态、临时任务执行（取快递、买菜、前/侧/后空翻）以及受撞抗扰与倒地起身的全流程数字孪生仿真。
 \end{tcolorbox}
 
 \section{项目目标与系统定位}
@@ -87,27 +141,27 @@
 \centering
 \caption{项目核心参考论文、技术机理与系统落地映射}
 \label{tab:papers}
-\small
-\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.8cm}X@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{研究方向与代表论文} & \textbf{核心技术原理} & \textbf{CityWalk 系统落地与工程实现} \\
+\rowcolor{PrimaryBlue!10}
+\textbf{\color{PrimarySlate}研究方向与代表论文} & \textbf{\color{PrimarySlate}核心技术原理} & \textbf{\color{PrimarySlate}CityWalk 系统落地与工程实现} \\
 \midrule
 \textbf{全身运动控制} \newline SuperMimic \cite{supermimic} \newline DynaMimic \cite{dynamimic} \newline HoloMotion-2 \cite{holomotion2} &
 可微世界模型、接触力矩预测（Contact Wrench Prediction）、残差广义力、拉格朗日前向动力学、稀疏运动先验与混合专家（MoE）。 &
 采用 CMU 07\_01（120\,Hz）人体动捕与接触逆运动学驱动日常步行；在 MuJoCo 3.11.0（40.92\,kg，24 关节）中通过交叉熵法（CEM）与跨姿态迁移训练空翻及八方向抗撞起身策略，打包为 Wasm 本地运行。 \\
-\addlinespace[4pt]
+\rowcolor{SoftSlate}
 \textbf{地形感知与落脚预测} \newline Watch Your Step \cite{watchyourstep} &
 落脚点预测模型（Foothold Prediction Model），优先预测未来两步落脚点并对局部高程图进行重点感知。 &
 融合前向 $49\times 9$ 深度相机与双高度 96 方位环视激光（仅计算首命中物体），针对店前五级台阶（每级高 14.5\,cm、深 40\,cm）实现逐级选点与平台连续迈步。 \\
-\addlinespace[4pt]
 \textbf{障碍穿越与绕行提议} \newline PASSAGE \cite{passage} \newline Flow Matching \cite{flowmatching} &
 条件流匹配（CFM）、感知全身跟踪器、多层高程图与场景对齐运动规划（Scene-aligned Planning）。 &
 基于 32,000 个合成布局训练深度占用分类网络与 CFM 绕行提议网络（5 步 ODE 积分输出双横向偏移），结合车身包络（半径 0.64\,m、高 1.60\,m 及 0.09\,m 余量）与鞋尖摆动核验择优。 \\
-\addlinespace[4pt]
+\rowcolor{SoftSlate}
 \textbf{动态语义建图} \newline SuperMap \cite{supermap} &
 几何 SLAM、开放词汇感知、3D 实例关联、时序场景图与持久空间记忆（4D Scene Graph）。 &
 统一登记静态建筑、橱窗、快递柜、菜摊与动态行人、犬只、牵引绳的空间位置、朝向与语义类别，驱动图层开关与第一人称语义/深度关联显示。 \\
-\addlinespace[4pt]
 \textbf{人群自主避障} \newline Social-WM \cite{socialwm} &
 动作条件隐式世界模型、可实现逆动力学、候选动作生成、未来状态预测与安全感知规划。 &
 对周围行人进行短时速度与轨迹外推，联合深度风险、净空与路径偏离生成减速、等待、绕行候选动作，并叠加独立几何安全检查。 \\
@@ -132,6 +186,7 @@
   \item \textbf{多向抗撞与倒地起身}：训练覆盖八个水平方向、$9\text{--}72\text{\,N}\cdot\text{s}$ 四档冲量、单/双次冲击以及仰卧、俯卧、左右侧卧倒姿。受撞后控制器直接读取当前机身位姿与速度接手，允许先通过滚动调整姿态再发力起身，站稳后无缝切回步态循环。
 \end{itemize}
 
+\FloatBarrier
 \section{系统全链路彩色工作流程图}
 
 图~\ref{fig:flowchart} 展示了 CityWalk 从底层环境与模型构建、感知建图、AI 规划决策到双模运动控制与数字孪生可视化的完整闭环数据流与控制流。
@@ -143,7 +198,7 @@
   >=Stealth,
   box/.style={
     rectangle, rounded corners=4pt, draw=#1!75!black, fill=#1!10,
-    line width=0.8pt, align=center, minimum height=1.55cm, inner sep=5pt
+    line width=0.8pt, align=center, minimum height=1.52cm, inner sep=5pt
   },
   decision/.style={
     diamond, aspect=2.3, draw=#1!75!black, fill=#1!12,
@@ -163,22 +218,22 @@
 \node[box=PrimaryTeal, right=0.65cm of sensor, text width=3.5cm] (map) {\textbf{动态 4D 语义场景图}\\ \scriptsize \textit{SuperMap} 实例关联与记忆\\ \scriptsize 行人短时速度预测与轨迹外推};
 
 % 中层：AI决策与安全核验
-\node[box=PrimaryBlue, below=1.15cm of env, text width=3.5cm] (occ) {\textbf{深度占用分类网络}\\ \scriptsize 深度窗口 $\rightarrow$ 前进占用概率\\ \scriptsize 召回率 81.17\% / 精确率 87.06\%};
-\node[box=PrimaryBlue, below=1.15cm of sensor, text width=3.6cm] (cfm) {\textbf{CFM 条件流匹配绕行}\\ \scriptsize \textit{PASSAGE} 5 步积分生成偏移\\ \scriptsize 候选路径与高程落脚点融合};
-\node[box=PrimaryBlue, below=1.15cm of map, text width=3.5cm] (safety) {\textbf{独立几何安全核验}\\ \scriptsize \textit{Social-WM} 风险评分 + 包络\\ \scriptsize 机身/摆动鞋底/鞋尖净空校验};
+\node[box=PrimaryBlue, below=1.1cm of env, text width=3.5cm] (occ) {\textbf{深度占用分类网络}\\ \scriptsize 深度窗口 $\rightarrow$ 前进占用概率\\ \scriptsize 召回率 81.17\% / 精确率 87.06\%};
+\node[box=PrimaryBlue, below=1.1cm of sensor, text width=3.6cm] (cfm) {\textbf{CFM 条件流匹配绕行}\\ \scriptsize \textit{PASSAGE} 5 步积分生成偏移\\ \scriptsize 候选路径与高程落脚点融合};
+\node[box=PrimaryBlue, below=1.1cm of map, text width=3.5cm] (safety) {\textbf{独立几何安全核验}\\ \scriptsize \textit{Social-WM} 风险评分 + 包络\\ \scriptsize 机身/摆动鞋底/鞋尖净空校验};
 
 % 决策菱形
-\node[decision=AccentCoral, below=0.75cm of cfm, text width=3.2cm] (mode) {\textbf{状态与任务仲裁}\\ \scriptsize 巡航 / 临时任务 / 失稳?};
+\node[decision=AccentCoral, below=0.7cm of cfm, text width=3.2cm] (mode) {\textbf{状态与任务仲裁}\\ \scriptsize 巡航 / 临时任务 / 失稳?};
 
 % 下层：双模控制执行
-\node[box=PrimaryAmber, below left=0.75cm and 0.35cm of mode, anchor=north east, text width=4.8cm, minimum height=1.85cm] (ik) {\textbf{日常步态与任务控制器}\\ \scriptsize CMU 07\_01 动捕 + 24 关节接触 IK\\ \scriptsize 变道横向加速度限制 · 台阶逐级落脚\\ \scriptsize 取快递/买菜托盘交接（精度 $\le 2.0\text{\,cm}$）};
-\node[box=PrimaryPurple, below right=0.75cm and 0.35cm of mode, anchor=north west, text width=4.8cm, minimum height=1.85cm] (mujoco) {\textbf{MuJoCo Wasm 动力学控制器}\\ \scriptsize \textit{SuperMimic/DynaMimic} 0.004\,s 积分\\ \scriptsize 前/侧/后空翻（0.25\,s 落地预演）\\ \scriptsize 八向抗撞平衡与倒地快速起身};
+\node[box=PrimaryAmber, below left=0.7cm and 0.35cm of mode, anchor=north east, text width=4.8cm, minimum height=1.82cm] (ik) {\textbf{日常步态与任务控制器}\\ \scriptsize CMU 07\_01 动捕 + 24 关节接触 IK\\ \scriptsize 变道横向加速度限制 · 台阶逐级落脚\\ \scriptsize 取快递/买菜托盘交接（精度 $\le 2.0\text{\,cm}$）};
+\node[box=PrimaryPurple, below right=0.7cm and 0.35cm of mode, anchor=north west, text width=4.8cm, minimum height=1.82cm] (mujoco) {\textbf{MuJoCo Wasm 动力学控制器}\\ \scriptsize \textit{SuperMimic/DynaMimic} 0.004\,s 积分\\ \scriptsize 前/侧/后空翻（0.25\,s 落地预演）\\ \scriptsize 八向抗撞平衡与倒地快速起身};
 
-% 最底层：渲染与桌面交互（严格锚定在 ik 与 mujoco 下方）
+% 最底层：渲染与桌面交互
 \coordinate (ctrl_mid) at ($(ik.south)!0.5!(mujoco.south)$);
-\node[box=PrimarySlate, below=0.7cm of ctrl_mid, anchor=north, text width=11.6cm, minimum height=1.15cm] (ui) {\textbf{Tauri 2 + Three.js WebGL 2 数字孪生工作台}\\ \scriptsize 主视窗（跟随/自由/俯视 · 日光/暮色） $\parallel$ 头部第一人称实景与表面测距图 $\parallel$ 路线总览、0.5$\times$慢放与本地回放};
+\node[box=PrimarySlate, below=0.65cm of ctrl_mid, anchor=north, text width=11.6cm, minimum height=1.12cm] (ui) {\textbf{Tauri 2 + Three.js WebGL 2 数字孪生工作台}\\ \scriptsize 主视窗（跟随/自由/俯视 · 日光/暮色） $\parallel$ 头部第一人称实景与表面测距图 $\parallel$ 路线总览、0.5$\times$慢放与本地回放};
 
-% 分组背景框（顶部留足标签空间）
+% 分组背景框
 \begin{scope}[on background layer]
   \coordinate (g1_tl) at ([xshift=-8pt, yshift=18pt]env.north west);
   \coordinate (g1_br) at ([xshift=8pt, yshift=-8pt]map.south east);
@@ -194,7 +249,7 @@
 % 连线
 \draw[arr] (env) -- (sensor);
 \draw[arr] (sensor) -- (map);
-\draw[arr] ([xshift=-0.6cm]sensor.south) -- ++(0,-0.32) -| (occ.north);
+\draw[arr] ([xshift=-0.6cm]sensor.south) -- ++(0,-0.3) -| (occ.north);
 \draw[arr] (sensor.south) -- (cfm.north);
 \draw[arr] (map.south) -- (safety.north);
 \draw[arr] (occ) -- (cfm);
@@ -206,7 +261,7 @@
 \draw[arr] (ik.south) -- (ik.south |- ui.north);
 \draw[arr] (mujoco.south) -- (mujoco.south |- ui.north);
 
-% 左侧外绕闭环反馈线（完全避开所有分组框）
+% 左侧外绕闭环反馈线
 \coordinate (fb_left) at ([xshift=-14pt]g1.west);
 \draw[darr] (ui.west) -- (ui.west -| fb_left) |- node[pos=0.25, left, align=center, font=\scriptsize, color=PrimaryPurple!85!black]{闭环\\反馈} (env.west);
 
@@ -215,6 +270,8 @@
 \label{fig:flowchart}
 \end{figure}
 
+\FloatBarrier
+\newpage
 \section{软件运行实景与界面展示}
 
 图~\ref{fig:workbench}、图~\ref{fig:street_details} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行的 11 组关键实景画面，覆盖启动引导、双视角工作台、临时取件交接、暮色与日光沿街商铺、五级台阶平台、街口牵犬与行人让行、人物及机器人细节建模，以及第一人称彩色表面测距对照。
@@ -223,34 +280,34 @@
 \centering
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_startup.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_startup.png}
   \caption{启动路线动画界面}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_citywalk.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_citywalk.png}
   \caption{社区步行双视角工作台}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_errand.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_errand.png}
   \caption{靠边停靠快递柜取件}
 \end{subfigure}
 
 \vspace{4pt}
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_lighting.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_lighting.png}
   \caption{暮色沿街商铺光影实景}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_street.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_street.png}
   \caption{97\,m 连续沿街底商全景}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=2.95cm, keepaspectratio]{fig_shopfront.png}
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_shopfront.png}
   \caption{沿街五级台阶平台与橱窗}
 \end{subfigure}
 \caption{CityWalk 0.4.1 桌面端启动引导、工作台界面、取件任务与连续街区实景}
@@ -259,26 +316,26 @@
 
 \begin{figure}[htbp]
 \centering
-\begin{subfigure}[b]{0.45\textwidth}
+\begin{subfigure}[b]{0.46\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_streetwalk.png}
+  \shot[width=\textwidth, height=3.1cm, keepaspectratio]{fig_streetwalk.png}
   \caption{社区街口老人牵犬场景}
 \end{subfigure}\hfill
-\begin{subfigure}[b]{0.45\textwidth}
+\begin{subfigure}[b]{0.46\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_gait.png}
-  \caption{街口行人让行与步态近景}
+  \shot[width=\textwidth, height=3.1cm, keepaspectratio]{fig_pedestrians.png}
+  \caption{行人面部、编发与手部建模}
 \end{subfigure}
 
 \vspace{4pt}
-\begin{subfigure}[b]{0.45\textwidth}
+\begin{subfigure}[b]{0.46\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_pedestrians.png}
-  \caption{行人面部、编发与手部建模}
+  \shot[width=\textwidth, height=3.05cm, keepaspectratio]{fig_gait.png}
+  \caption{街口行人让行与步态近景}
 \end{subfigure}\hfill
-\begin{subfigure}[b]{0.45\textwidth}
+\begin{subfigure}[b]{0.46\textwidth}
   \centering
-  \includegraphics[width=\textwidth, height=3.1cm, keepaspectratio]{fig_chest.png}
+  \shot[width=\textwidth, height=3.05cm, keepaspectratio]{fig_chest.png}
   \caption{PM01-EDU 胸甲穿孔网罩与背板}
 \end{subfigure}
 \caption{动态交通参与者、步态避让与机身细节建模实景}
@@ -287,7 +344,7 @@
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.80\textwidth]{fig_depth.png}
+\shot[width=0.78\textwidth]{fig_depth.png}
 \caption{同一仿真时刻下的头部第一人称实景（左）与 $384\times 216$ 表面测距彩色深度图（右）}
 \label{fig:depth_compare}
 \end{figure}
@@ -301,14 +358,18 @@
 \centering
 \caption{CityWalk 0.4.1 核心工程与算法量化验收指标}
 \label{tab:metrics}
-\small
-\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{5.0cm}X@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{测试维度} & \textbf{测试条件与样本规模} & \textbf{实测结果} \\
+\rowcolor{PrimaryBlue!10}
+\textbf{\color{PrimarySlate}测试维度} & \textbf{\color{PrimarySlate}测试条件与样本规模} & \textbf{\color{PrimarySlate}实测结果} \\
 \midrule
 \textbf{单文件离线启动} & Windows 11 x64（$1600\times 900$），空缓存联网 vs. 就绪断网 & EXE 体积 23.57\,MB；断网启动 6.2\,s 迈出首米，头部实景 46\,FPS、表面测距 38\,FPS。 \\
+\rowcolor{SoftSlate}
 \textbf{两圈长程连续行走} & 中心线 2,000.46\,m，9,771 静态碰撞体 + 189 动态行人 & 实走 4,059.61\,m（4,150.8\,s），机身最小净空 0.115\,m，鞋底最小净空 0.399\,m。 \\
 \textbf{临时取货与任务交接} & 5 个快递柜 + 5 个菜摊 + 跨圈续单（共 11 趟） & 11/11 全程按序交接；手部抓取点距托盘交接点误差：快递 2.0\,cm、菜袋 1.9\,cm。 \\
+\rowcolor{SoftSlate}
 \textbf{空翻留出测试} & 前/侧/后空翻各 96 组固定起跳条件（种子 961000--961095） & 完整落地站稳：前翻 96/96、侧翻 87/96、后翻 92/96；0.25\,s 严苛达标：前 95、侧 2、后 70；街区 24/24 预演通过。 \\
 \textbf{受撞与倒地起身} & 96 次八向混合碰撞（9--72\,N$\cdot$s）+ 48 组相同倒姿对比 & 最终站稳率 96/96（100\%）；33 次保持站立，63 次倒地均站起，中位起身用时从 6.432\,s 缩短至 2.288\,s。 \\
 \bottomrule
@@ -318,7 +379,7 @@
 \FloatBarrier
 \begin{thebibliography}{9}
 \footnotesize
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{2.5pt}
 \bibitem{supermimic} SuperMimic: Learning Robot Dynamics via Differentiable World Models and Short-Horizon Imagination, \url{https://arxiv.org/abs/2610.28480}, 2026.
 \bibitem{dynamimic} DynaMimic: Contact Wrench Prediction and Lagrangian Forward Dynamics for Whole-Body Tracking, \url{https://arxiv.org/abs/2611.32944}, 2026.
 \bibitem{holomotion2} HoloMotion-2: Whole-Body Motion Foundation Model with Sparse Prior and Flow Matching, \url{https://arxiv.org/abs/2611.41643}, 2026.
