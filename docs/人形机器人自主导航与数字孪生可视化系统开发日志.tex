@@ -274,7 +274,7 @@
 \newpage
 \section{软件运行实景与界面展示}
 
-图~\ref{fig:workbench}、图~\ref{fig:street_details} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行的 11 组关键实景画面，覆盖启动引导、双视角工作台、临时取件交接、暮色与日光沿街商铺、五级台阶平台、街口牵犬与行人让行、人物及机器人细节建模，以及第一人称彩色表面测距对照。
+图~\ref{fig:workbench}、图~\ref{fig:street_details}、图~\ref{fig:dynamics_actions} 与图~\ref{fig:depth_compare} 展示了 CityWalk 0.4.1 在 Windows 桌面端实际运行的 15 组关键实景画面，覆盖启动引导、正常沿街行走、双视角工作台、临时取件交接、暮色商铺光影、五级台阶平台、街口牵犬与行人让行、人物及机器人细节建模、前/侧/后空翻与受撞倒地起身恢复，以及第一人称彩色表面测距对照。
 
 \begin{figure}[htbp]
 \centering
@@ -285,16 +285,21 @@
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
+  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_walk.png}
+  \caption{沿街商铺正常行走状态}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \centering
   \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_citywalk.png}
   \caption{社区步行双视角工作台}
-\end{subfigure}\hfill
+\end{subfigure}
+
+\vspace{4pt}
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
   \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_errand.png}
   \caption{靠边停靠快递柜取件}
-\end{subfigure}
-
-\vspace{4pt}
+\end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
   \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_lighting.png}
@@ -302,15 +307,10 @@
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.32\textwidth}
   \centering
-  \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_street.png}
-  \caption{97\,m 连续沿街底商全景}
-\end{subfigure}\hfill
-\begin{subfigure}[b]{0.32\textwidth}
-  \centering
   \shot[width=\textwidth, height=2.65cm, keepaspectratio]{fig_shopfront.png}
   \caption{沿街五级台阶平台与橱窗}
 \end{subfigure}
-\caption{CityWalk 0.4.1 桌面端启动引导、工作台界面、取件任务与连续街区实景}
+\caption{CityWalk 0.4.1 桌面端启动引导、正常行走、取件任务与连续街区实景}
 \label{fig:workbench}
 \end{figure}
 
@@ -344,7 +344,35 @@
 
 \begin{figure}[htbp]
 \centering
-\shot[width=0.78\textwidth]{fig_depth.png}
+\begin{subfigure}[b]{0.475\textwidth}
+  \centering
+  \shot[width=0.98\textwidth]{fig_frontflip.png}
+  \caption{前空翻腾空倒置姿态}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.475\textwidth}
+  \centering
+  \shot[width=0.98\textwidth]{fig_sideflip.png}
+  \caption{侧空翻腾空侧转姿态}
+\end{subfigure}
+
+\vspace{6pt}
+\begin{subfigure}[b]{0.475\textwidth}
+  \centering
+  \shot[width=0.98\textwidth]{fig_backflip.png}
+  \caption{后空翻腾空翻转姿态}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.475\textwidth}
+  \centering
+  \shot[width=0.98\textwidth]{fig_recovery.png}
+  \caption{受撞倒地后自主起身恢复}
+\end{subfigure}
+\caption{MuJoCo Wasm 动力学临时空翻动作与受撞恢复实景}
+\label{fig:dynamics_actions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\shot[width=0.80\textwidth]{fig_depth.png}
 \caption{同一仿真时刻下的头部第一人称实景（左）与 $384\times 216$ 表面测距彩色深度图（右）}
 \label{fig:depth_compare}
 \end{figure}
